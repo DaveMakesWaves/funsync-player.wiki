@@ -1,0 +1,72 @@
+# Script Association
+
+FunSync supports three modes for associating funscripts with videos.
+
+## Auto-Detection
+
+FunSync automatically pairs scripts by filename:
+- **Exact match**: `video.mp4` ↔ `video.funscript`
+- **Fuzzy match** (98% threshold): catches minor name differences (resolution tags, formatting)
+- **Same-directory preferred**: if both are in the same folder, they pair even without global uniqueness
+
+## Manual Association
+
+Kebab menu (⋮) → "Associate Funscript" opens the association modal with three modes:
+
+### Single Axis
+
+The default. One funscript drives all connected devices.
+
+- Shows fuzzy-ranked suggestions from your library
+- Browse fallback for files outside the library
+- Current script info shown at top (with remove button)
+- **Variations section** at the bottom for managing alternate scripts
+
+### Multi Axis
+
+For TCode companion files that follow the naming convention:
+- `video.surge.funscript` → L1 (forward/back)
+- `video.sway.funscript` → L2 (left/right)
+- `video.twist.funscript` → R0
+- `video.roll.funscript` → R1
+- `video.pitch.funscript` → R2
+- `video.vib.funscript` → V0
+
+**Setup:**
+1. Select "Multi Axis" radio
+2. Each axis has a searchable dropdown populated from your library
+3. Auto-detected companions are pre-filled
+4. "Use Buttplug.io for vibrations" checkbox routes the vib axis to vibrate devices
+
+All axes are loaded and routed to devices based on their axis assignment in the connection panel.
+
+### Custom Routing
+
+For assigning completely different funscripts to different devices — the most flexible option.
+
+**Use case:** You have 2 scripts from a creator (one for stroker, one for vibrator) and 2 devices. Each should play its own script.
+
+**Setup:**
+1. Select "Custom Routing" radio
+2. **Main route** (★) — pick a device and script. This supports variations.
+3. Click **"+ Add Route"** for additional device/script pairs
+4. Each route has a device dropdown (all ever-connected devices listed) and script picker (fuzzy search)
+5. Click **Save**
+
+**How it works:**
+- Main route → L0 axis (heatmap, editor, variations)
+- Additional routes → synthetic axes (CR1, CR2, etc.)
+- Each device only receives commands from its assigned script
+- Unassigned devices stay silent (no fallback to main script)
+
+**Device list:** Populated from ALL devices that have ever connected — Handy, Buttplug devices, TCode, Autoblow. You don't need devices connected to set up routing.
+
+**Persistence:** Custom routing configs are saved per-video and survive app restarts, drive letter changes, and device reconnections.
+
+## Switching Modes
+
+When switching from a more complex mode to a simpler one (e.g. Custom Routing → Single Axis), a confirmation dialog warns that the existing config will be replaced.
+
+## Drive Letter Migration
+
+If your external drive mounts with a different letter (E: → F:), FunSync automatically migrates associations by matching filenames. No manual re-association needed.
