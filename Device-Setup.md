@@ -10,11 +10,13 @@ FunSync supports multiple device types simultaneously. Open the connection panel
 4. The LED turns green when connected
 
 **Settings:**
-- **Offset** slider: -500ms to +500ms (compensate for network latency)
+- **Offset** slider: -1000ms to +1000ms (compensate for network latency — negative fires commands earlier)
 - **Stroke Range**: min/max sliders control the physical movement range
 - Stroke zone and offset are applied immediately on connect and saved across sessions
 
 **Auto-connect:** If a connection key is saved, FunSync auto-connects on startup.
+
+**Cloud-reachability health check:** FunSync polls the handyfeeling cloud every 10 seconds to verify the device is still reachable. If the physical Handy switches to Bluetooth mode (or the WiFi drops / power cuts), the status clears within ~10s — you won't see a stale "WiFi connected" indicator alongside a new Intiface BT enumeration.
 
 **How sync works:** FunSync uploads the funscript to Handy's cloud servers, then uses HSSP (Handy Streaming Sync Protocol) to synchronize playback with video timestamps. Drift is auto-detected and corrected.
 
@@ -24,11 +26,11 @@ FunSync connects to [Intiface Central](https://intiface.com/central/) which mana
 
 ### Setup
 1. Install and run **Intiface Central** on your PC
-2. In FunSync, open **Buttplug.io** tab
+2. In FunSync, open the **Buttplug.io** tab
 3. Enter the Intiface port (default: 12345)
 4. Click **Connect** → click **Scan** to discover devices
 
-### Supported Devices (750+)
+### Supported Devices (700+)
 - **Linear** (strokers): Kiiroo KEON, Vorze Piston, etc.
 - **Vibrate**: Lovense, Satisfyer, We-Vibe, Lelo, OhMiBod, etc.
 - **Rotate**: Vorze A10 Cyclone
@@ -43,6 +45,8 @@ Each connected device shows a card with:
 - **Mode** (vibrate/rotate/e-stim): Speed, Position, or Hybrid mapping
 - **Invert**: flip the output direction
 
+Per-device settings (axis assignment, inversion, vibe/scalar/rotate mode, intensity cap, ramp-up) are keyed by `deviceIndex:deviceName`, so they survive reconnects. State for a removed device is cleared so a new device taking a recycled Intiface index doesn't inherit the old one's flags.
+
 ### E-Stim Safety
 - **Max intensity cap**: default 70%, warning at 80%, confirmation at 90%
 - **Ramp-up**: 2-second gradual increase on play/seek (enabled by default)
@@ -53,7 +57,7 @@ Each connected device shows a card with:
 If previously connected, FunSync auto-connects to Intiface on startup and scans for devices.
 
 ### Auto-Reconnect
-If the connection drops unexpectedly, FunSync retries 3 times with exponential backoff.
+If the connection drops unexpectedly, FunSync attempts a single reconnect after 2 seconds. If that fails, you'll need to reconnect manually via the UI. (Planned: chained backoff up to 3 attempts.)
 
 ## TCode Serial (OSR2 / SR6) — Experimental
 
@@ -67,9 +71,12 @@ Direct USB serial connection for TCode-compatible devices.
 5. Click **Connect**
 
 ### Features
-- TCode v0.3 protocol: multi-axis commands
-- Per-axis range sliders
-- 50ms update rate (20Hz)
+- TCode v0.3 protocol: multi-axis commands with timed moves
+- **Per-axis UI for all 10 axes** (L0/L1/L2/R0/R1/R2/V0/V1/V2/A0) with:
+  - Enable / disable toggle
+  - Min / max sliders (clamped so max > min)
+  - Live readout of the current range
+- 50 ms update rate (20 Hz)
 - Auto-reconnect on port loss
 
 ## Autoblow Ultra / VacuGlide 2 — Experimental
@@ -95,6 +102,17 @@ All device types work simultaneously:
 - Connect Handy + Buttplug + TCode + Autoblow all at once
 - Each receives commands from the same funscript by default
 - Use [[Script Association|Custom Routing]] to assign different scripts to different devices
+
+## Offset / Sync Panel
+
+The **Sync tab** in the connection panel shows per-device offset controls in one place. Each row has:
+- Current offset (live slider + number)
+- "Suggested" value computed from measured Handy RTD, VR network jitter, and player-type preset — with a one-click Apply
+- **Total effective offset** when VR is driving playback — the per-device offset and VR pipeline offset stack additively, and the row spells out the sum (e.g. `VR mode: -50 (device) -300 (VR) = -350 ms effective`)
+
+The Handy offset appears on both the Handy tab and the Sync tab — they're two views of the same setting, and they update each other live.
+
+The **VR offset** (in the VR tab's "Now Playing" section) applies only when VR is driving playback and stacks on top of each device's own offset. See [[VR Support]].
 
 ## Command Activity Indicator
 

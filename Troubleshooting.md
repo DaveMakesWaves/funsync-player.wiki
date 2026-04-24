@@ -12,6 +12,9 @@ This is safe — the app is open source and you can verify the code on GitHub.
 ### Installer Fails (Symlink Error)
 Enable Windows Developer Mode: Settings → For Developers → Developer Mode → On. Then retry install.
 
+### Linux AppImage
+Mark the AppImage executable (`chmod +x FunSync*.AppImage`) before running. On some distros you may also need `--no-sandbox` if running as root (not recommended — run as a normal user).
+
 ## Video Playback
 
 ### Video won't play
@@ -37,8 +40,14 @@ Move the mouse, then stop. Controls hide after 1.5 seconds of no movement. If st
 - Use kebab menu → "Associate Funscript" for manual pairing
 - Check the "Unmatched" tab to see which videos lack scripts
 
+### Search puts the wrong video first
+Typing the exact filename should always put that video first. If it doesn't, check for stray characters in the query — separators (`._-[]()`) are normalised but Unicode whitespace isn't. Clearing and re-typing usually fixes it.
+
 ### Library shows "Loading..." forever
 Check that the source folder path exists and is accessible. Disconnected external drives will show a toast notification.
+
+### Two source folders show duplicate videos
+FunSync dedupes overlapping sources by canonical path — same file won't appear twice in the library even if it's under two sources. If you see duplicates, check the paths are fully distinct (symlinks can confuse the dedupe).
 
 ## Device Connection
 
@@ -46,6 +55,9 @@ Check that the source folder path exists and is accessible. Disconnected externa
 - Verify connection key is correct (found at handyfeeling.com)
 - Ensure The Handy is powered on and connected to WiFi
 - Check internet connection (Handy uses cloud API)
+
+### Handy shows connected via WiFi AND appears as a new Bluetooth device in Intiface
+This used to linger — the WiFi path stayed "connected" after you switched the device to BT mode. FunSync now polls the handyfeeling cloud every 10 seconds and clears the WiFi connection within ~10s of the switch. If you see both for longer than that, check your internet connection (the poll itself needs cloud access).
 
 ### Handy not moving / wrong stroke length
 - Open Devices → Handy tab, verify stroke range sliders
@@ -56,6 +68,7 @@ Check that the source folder path exists and is accessible. Disconnected externa
 - Ensure Intiface Central is running on your PC
 - Check the port matches (default: 12345)
 - If Intiface was restarted, click Connect again in FunSync
+- Auto-reconnect currently makes a single attempt after 2s — if Intiface is still unavailable, reconnect manually
 
 ### Device connected but nothing happens
 - Click the "Test" button on the device card to verify commands are reaching it
@@ -74,6 +87,11 @@ Check that the source folder path exists and is accessible. Disconnected externa
 - Check Device Manager for the COM port number
 - Try a different USB cable (some are charge-only)
 
+### Custom routing: wrong device gets the script
+- Open the kebab menu for the video → Associate Funscript → Custom Routing
+- Re-save the routes. Each route stores the device's stable Intiface index + name. Re-saving picks up the current index.
+- Look for `[CustomRouting]` messages in the log (Help → Show logs) — they show which devices matched by index vs name.
+
 ## VR
 
 ### "Backend not running" in VR tab
@@ -88,15 +106,30 @@ The Python backend failed to start. Common causes:
 - Ensure PC and Quest are on the same WiFi (not guest network)
 - Check Windows Firewall for port 23554 block
 
-### VR sync feels laggy
+### VR sync feels laggy or too early
 - Adjust the Offset slider to -200 to -400ms (negative = send commands early)
 - The VR timestamp server updates once per second — some lag is inherent
 - Ensure WiFi is stable (Quest ping should be <50ms)
+- **Don't double-compensate** — the VR offset stacks on top of each device's own offset. The Sync tab shows the total effective value per-device when VR is active.
 
 ### Videos not showing in headset
 - Verify the server URL is correct (shown in VR tab)
 - Ensure source folders have videos
 - Try refreshing the server list in HereSphere
+
+## Web Remote
+
+### Phone can't reach the URL
+- PC and phone must be on the same WiFi (not a guest network)
+- On Windows, ensure port 5123 inbound is allowed through the firewall
+- Use the LAN IP shown in FunSync's VR tab
+
+### "Web Remote took over from VR Companion" (or vice versa)
+One external source was driving devices when the other connected. FunSync uses "last wins" — the earlier source was disconnected so devices stay bound to one source at a time. Reconnect the losing side manually to reverse.
+
+### Phone library works but nothing plays on desktop
+- Devices need to be connected on the desktop before the phone can drive them
+- Check the session card bottom-right of the desktop — the green device pills indicate what's receiving commands
 
 ## Script Editor
 
@@ -126,3 +159,6 @@ Settings are stored in `%APPDATA%/funsync-player/config.json` — this survives 
 
 ### External drive associations broken
 If a drive mounts with a different letter, FunSync auto-migrates associations by filename. This should be seamless. If not, manually re-associate via the kebab menu.
+
+### Update downloaded but not installed
+The auto-updater now requires an explicit "Restart Now" click to install. Closing the app without clicking keeps the download cached — next launch re-offers the install.

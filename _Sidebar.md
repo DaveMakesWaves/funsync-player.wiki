@@ -15,8 +15,10 @@
 - [[Motion Smoothing]]
 - [[Gap Auto-Skip]]
 
-**VR**
+**Remote access**
 - [[VR Support]]
+- [[Web Remote]]
+- [[Session Card]]
 
 **Integration**
 - [[EroScripts Integration]]

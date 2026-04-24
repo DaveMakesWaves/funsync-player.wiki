@@ -6,12 +6,14 @@ Welcome to the FunSync Player documentation. FunSync is a free local desktop vid
 
 - [[Getting Started]] — Installation and first-time setup
 - [[Player]] — Video playback, controls, heatmap, subtitles
-- [[Library]] — Managing your video library, sources, and collections
+- [[Library]] — Managing your video library, sources, folder browse, collections
 - [[Device Setup]] — Connecting The Handy, Buttplug.io, TCode, and Autoblow devices
 - [[Script Association]] — Single axis, multi-axis, custom routing
 - [[Script Editor]] — Built-in OFS-style funscript editor
 - [[Script Variations]] — Managing multiple script versions per video
 - [[VR Support]] — Streaming to Quest via HereSphere/DeoVR + PCVR companion mode
+- [[Web Remote]] — Control FunSync from your phone on the same WiFi
+- [[Session Card]] — Status card + VR ↔ Web Remote handover
 - [[Gap Auto-Skip]] — Automatic gap detection and skipping
 - [[Motion Smoothing]] — PCHIP/Makima interpolation for Buttplug devices
 - [[EroScripts Integration]] — Search and download scripts from EroScripts
@@ -21,12 +23,16 @@ Welcome to the FunSync Player documentation. FunSync is a free local desktop vid
 ## Features Overview
 
 - Video player with heatmap seek bar, thumbnail preview, subtitles, A-B loop
-- Library with thumbnail grid/list, search, playlists, categories, collections
-- Built-in script editor with beat detection, pattern generator, modifiers
-- The Handy + Buttplug.io (750+ devices) + TCode serial (OSR2/SR6) + Autoblow
-- Multi-device support with per-device script routing
-- VR content server for Quest standalone (HereSphere/DeoVR)
+- Library with thumbnail grid/list, **folder-tree browse mode**, search, playlists, categories, collections
+- Drag-to-reorder sources, per-source enable/disable, hot-plug drive detection, overlap warnings
+- Built-in script editor with beat detection, pattern generator, modifiers, multi-script selector, snap-to-frame
+- The Handy (native WiFi) + Buttplug.io (700+ devices) + TCode serial (OSR2/SR6) + Autoblow
+- Multi-device support with per-device script routing and index-first matching
+- VR content server for Quest standalone (HereSphere/DeoVR) + PCVR companion bridge
+- **Web Remote** — phone-friendly library access with device sync over LAN, installable as a PWA
+- **Session status card** with VR ↔ Web Remote last-wins mutex and 50-entry history
 - EroScripts integration for script discovery and download
 - Gap auto-skip with countdown or manual button
 - Script variations with one-key switching
 - External drive hot-plug detection
+- **Cross-platform** — Windows (.exe) and Linux (.AppImage)
