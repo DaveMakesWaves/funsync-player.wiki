@@ -67,6 +67,15 @@ For assigning completely different funscripts to different devices — the most 
 
 When switching from a more complex mode to a simpler one (e.g. Custom Routing → Single Axis), a confirmation dialog warns that the existing config will be replaced.
 
+## Default Playback: Multi-axis when available
+
+Settings → Playback → **Default Playback** has a Single/Multi toggle:
+
+- **Single axis (default)** — videos with companion files are loaded as single-axis until you explicitly switch in their Associate Funscript modal.
+- **Multi-axis when available** — FunSync auto-assigns multi-axis playback to every video with detected companion files (twist, surge, etc.). One-shot promoter: switching back to Single does NOT revert already-promoted videos.
+
+Useful if your library is mostly multi-axis and you'd rather opt-out per-video than opt-in. The confirmation dialog when toggling on tells you how many existing videos will be affected.
+
 ## Drive Letter Migration
 
 If your external drive mounts with a different letter (E: → F:), FunSync automatically migrates associations by matching filenames. No manual re-association needed.

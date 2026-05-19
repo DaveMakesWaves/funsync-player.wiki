@@ -35,6 +35,23 @@ You get a native-feeling launcher icon. No store install, no account.
 - The desktop's sync engines (Handy / Buttplug / TCode / Autoblow) bind to the remote timestamp stream exactly like they bind to a local video.
 - Per-device offsets still apply — tune them on the desktop's Sync tab.
 
+## Language mirrors your desktop
+
+The web remote auto-fetches the desktop's current language when it loads. Whatever you have set in **Settings → Appearance → Language** on the desktop is what your phone sees — no separate picker on the phone.
+
+How it works:
+
+1. Phone opens the remote URL.
+2. Renderer fetches `/api/remote/locale` (the backend reads `config.json` for `settings.player.language`).
+3. Renderer fetches `/locales/<lang>.json` and activates that bundle.
+4. Static markup is translated via `data-i18n*` attributes; dynamic strings use the same `t()` mechanism as the desktop.
+
+If you change the desktop's language while the phone is connected, **reload the phone** to pick up the new language. Live-sync from desktop → phone over the existing WebSocket isn't wired up yet (intentionally out of scope for the v1 i18n rollout).
+
+The phone falls back to English if the backend can't read `config.json` (very first launch before any language was saved, or permissions issue).
+
+See [[Multi-Language]] for the full list of supported languages.
+
 ## Mutex with VR
 
 FunSync enforces a "last wins" handover between VR and the web remote. When the phone connects while VR is active (or vice versa), the losing side's bridge is torn down cleanly and a toast on the desktop shows the handover. Devices stay bound to exactly one source at a time.

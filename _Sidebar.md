@@ -24,5 +24,6 @@
 - [[EroScripts Integration]]
 
 **Reference**
+- [[Multi-Language]]
 - [[Keyboard Shortcuts]]
 - [[Troubleshooting]]

@@ -17,6 +17,7 @@ Welcome to the FunSync Player documentation. FunSync is a free local desktop vid
 - [[Gap Auto-Skip]] — Automatic gap detection and skipping
 - [[Motion Smoothing]] — PCHIP/Makima interpolation for Buttplug devices
 - [[EroScripts Integration]] — Search and download scripts from EroScripts
+- [[Multi-Language]] — Eight UI languages, auto-detect on first launch
 - [[Keyboard Shortcuts]] — Full list of keyboard controls
 - [[Troubleshooting]] — Common issues and fixes
 
@@ -29,10 +30,14 @@ Welcome to the FunSync Player documentation. FunSync is a free local desktop vid
 - The Handy (native WiFi) + Buttplug.io (700+ devices) + TCode serial (OSR2/SR6) + Autoblow
 - Multi-device support with per-device script routing and index-first matching
 - VR content server for Quest standalone (HereSphere/DeoVR) + PCVR companion bridge
-- **Web Remote** — phone-friendly library access with device sync over LAN, installable as a PWA
+- **Web Remote** — phone-friendly library access with device sync over LAN, installable as a PWA; mirrors the desktop's language automatically
 - **Session status card** with VR ↔ Web Remote last-wins mutex and 50-entry history
 - EroScripts integration for script discovery and download
 - Gap auto-skip with countdown or manual button
 - Script variations with one-key switching
 - External drive hot-plug detection
-- **Cross-platform** — Windows (.exe) and Linux (.AppImage)
+- **Multi-language UI** — English, 中文, 日本語, 한국어, Deutsch, Español, Français, Русский (auto-detected on first launch, change any time in Settings → Appearance)
+- **In-app bug reporting** — Settings → Help → Report a problem opens a dialog that bundles diagnostics for a GitHub issue; nothing leaves your machine without your click
+- **Settings — Sources / Playback / Appearance / Data / Help** — five-tab modal covering library sources, playback tuning, theme + language, backup/restore + import/export, and help/diagnostics/about
+- Automatic rolling backups (Settings → Data → Backup & Recovery) — every source change, every locale switch, daily idle snapshot, and on quit
+- **Cross-platform** — Windows (.exe NSIS installer) and Linux (.AppImage); same backend, same locales, same web remote

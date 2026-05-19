@@ -30,18 +30,59 @@ The editor shows an action graph below the video with a centered playhead. Actio
 
 ## Placing Actions
 
-- **Numpad 0-9**: Place action at current video time with position 0-100 (0=bottom, 9=top)
-- **Regular 0-9 keys**: Same as numpad
-- If one action is selected, numpad changes its position instead of inserting
+The editor canvas needs focus before keyboard shortcuts work — it auto-focuses when the editor opens, but if you click off it (e.g. into the player controls) you can click back onto the canvas to restore focus. The active editor canvas has a subtle outline.
 
-## Navigation
+**Numpad 0-9** (or the regular 0-9 keys) places an action at the current video playhead:
 
-- **Left/Right arrows**: Select adjacent action
-- **Ctrl+Left/Right**: Step one video frame
+| Key | Position |
+|-----|----------|
+| 0 | 0 (fully retracted) |
+| 1 | 11 |
+| 2 | 22 |
+| 3 | 33 |
+| 4 | 44 |
+| 5 | 55 |
+| 6 | 66 |
+| 7 | 77 |
+| 8 | 88 |
+| 9 | 100 (fully extended) |
+
+**Workflow — building a script from scratch:**
+1. Open editor (E) and let it auto-focus the canvas.
+2. Press a numpad key → action placed at the current frame.
+3. Move the playhead (J/L for ±10s, **Left/Right for one frame**, **Ctrl+Left/Right for fast frame step** ~6 frames by default).
+4. Press a numpad key → next action placed at the new frame.
+5. Repeat.
+
+**Tweak vs new placement** — the editor disambiguates intent automatically:
+
+- If you press numpad **without moving the playhead** since your last placement, it tweaks the just-placed action's height (so you can quickly try positions: place at 5, see it's wrong, hit 7).
+- If you press numpad **after seeking the playhead** to a different frame, it places a new action at the new frame.
+
+So you never have to manually deselect — just move the playhead between placements.
+
+**Alt+click** on an empty area of the canvas inserts an action at the click position (OFS-style). Useful for placing precisely without seeking the video first.
+
+**Recording mode** — toggle with the recording button in the toolbar to insert actions live during playback at the actual playhead time, without pausing.
+
+## Navigation (OFS-style arrow keys)
+
+The arrow keys follow OFS conventions: **horizontal = playhead time**, **vertical = action selection**, **Shift = "edit selected" instead of move playhead**.
+
+- **Left/Right**: Step one video frame
+- **Ctrl+Left/Right**: Fast frame step (default 6 frames — set `editor.fastStepFrames`)
+- **Up/Down**: Select previous / next action and seek video to it
+- **Ctrl+Up/Down**: Same, but considers action timestamps from every loaded multi-axis script (so you can hop to a Roll/Pitch action even while editing L0)
+- **Shift+Left/Right** (with selection): Move selected action(s) by ±1 frame in time
+- **Ctrl+Shift+Left/Right** (with selection): Move selected action(s) by ±N frames in time
+- **Shift+Up/Down** (with selection): Nudge selected position ±5 (coarse)
+- **Ctrl+Shift+Up/Down** (with selection): Nudge selected position ±1 (fine)
 - **Double-click**: Seek video to that time
 - **Scroll wheel**: Zoom in/out
 - **Shift+Scroll**: Pan left/right
 - **Middle-click drag**: Pan
+
+> **Shift on its own with no selection** falls through to plain frame-step, so it's not a dead key.
 
 ## Selection
 

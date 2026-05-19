@@ -12,8 +12,10 @@ FunSync serves your video library directly to HereSphere or DeoVR on your Quest 
 2. Click Devices → **VR** tab
 3. Copy the URL shown (e.g. `http://192.168.1.119:5123/heresphere`)
 4. On your Quest, open HereSphere
-5. Add the URL as a **custom server**
-6. Done — your library appears in the headset
+5. **Type the URL into HereSphere's URL bar** at the top of the home screen and press Enter — the FunSync library page loads
+6. *Optional:* bookmark / favourite the page so you don't have to retype next launch
+
+> **Note:** there's no separate "External Server" option in HereSphere settings — the URL bar at the top of the HereSphere home screen *is* the entry point. If you don't see it, tap the address area to bring up the keyboard.
 
 ### Every Session
 

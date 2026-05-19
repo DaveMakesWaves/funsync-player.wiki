@@ -1,5 +1,27 @@
 # Troubleshooting
 
+## Reporting a bug
+
+If something's broken and the recipes below don't help, the fastest path is the **in-app bug-report dialog**:
+
+1. Open Settings (⚙ button in the nav bar).
+2. Click the **Help** tab.
+3. Click **Report a problem**.
+4. The dialog auto-collects app version, OS, recent log lines, and device-connection flags. You can review and edit everything before sending.
+5. Pick one of three send paths:
+   - **Open GitHub Issue** — launches your browser at a prefilled new-issue form on the FunSync repo (requires a GitHub account).
+   - **Copy to clipboard** — paste into Discord or wherever you prefer.
+   - **Save to file** — write to a `.txt` you can attach manually.
+
+The dialog never sends anything until you click a button — what you see is what gets sent. File paths and device keys are deliberately omitted; only versions, OS, log tail, and yes/no connection flags are bundled.
+
+If the in-app dialog isn't reachable (e.g. the app won't launch), grab the log file directly from:
+
+- Windows: `%APPDATA%\funsync-player\logs\main.log`
+- Linux: `~/.config/funsync-player/logs/main.log`
+
+Attach that file to a manually-filed [GitHub Issue](https://github.com/DaveMakesWaves/funsync-player/issues/new).
+
 ## Installation
 
 ### Windows SmartScreen Warning
@@ -13,7 +35,11 @@ This is safe — the app is open source and you can verify the code on GitHub.
 Enable Windows Developer Mode: Settings → For Developers → Developer Mode → On. Then retry install.
 
 ### Linux AppImage
-Mark the AppImage executable (`chmod +x FunSync*.AppImage`) before running. On some distros you may also need `--no-sandbox` if running as root (not recommended — run as a normal user).
+
+- Mark the AppImage executable (`chmod +x funsync-player.AppImage`) before running.
+- **AppImage won't launch** — older distros (Ubuntu < 22.04) need `libfuse2`: `sudo apt install libfuse2`. AppImage uses FUSE to mount its filesystem; without it you get an error about "appimagetool" or a cryptic exit code.
+- **"Open log folder" / "Open GitHub Issue" doesn't open anything** — those rely on `xdg-utils` to invoke your default file manager / browser. Most desktop distros ship it; minimal / server-style installs may not. `sudo apt install xdg-utils` (or your distro's equivalent) fixes it.
+- Don't run as root (no `sudo`, no `--no-sandbox`) — run as your normal user.
 
 ## Video Playback
 

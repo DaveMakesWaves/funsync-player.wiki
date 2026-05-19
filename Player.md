@@ -66,6 +66,16 @@ Useful for verifying sync without a physical device connected.
 
 Press **R** to cycle through aspect ratio modes (fit, fill, stretch, etc.).
 
+## VR Flatten (watch VR on a flat screen)
+
+Press **Shift+R** to crop a side-by-side or top/bottom VR video down to a single eye and scale it back to the full player. Useful when you want to watch a VR-encoded file on your monitor without a headset.
+
+State cycles **Off → Left/Top eye → Right/Bottom eye → Off** and the choice is remembered per-video — reopen the same file later and it restores automatically.
+
+- Stereo packing is detected from the filename (`_LR`, `_180x180_3dh`, `_TB`, etc.). If nothing is detected, a toast says **"No VR stereo packing detected on this video"** and nothing changes.
+- Fisheye / equirect / MKX / RF52 / EAC files are deliberately skipped — flattening those needs 3D unprojection, not just a crop, so the shortcut is a no-op on them.
+- Implementation is a CSS transform on the video element, so there's no decoder cost — toggling is instant and doesn't affect playback.
+
 ## Screenshot
 
 Press **S** to capture the current frame as an image.
@@ -73,3 +83,16 @@ Press **S** to capture the current frame as an image.
 ## Info Overlay
 
 Press **I** to toggle the info overlay showing video metadata (resolution, codec, etc.).
+
+## Up Next (autoplay countdown)
+
+When a video reaches its trailing edge (the last action, or end-of-file if there's no funscript), an **Up Next** card slides in showing the next video in the queue plus a countdown.
+
+- **Auto** mode (default): the countdown ticks down (default 10 s), then auto-plays the next.
+- **Off**: card never appears.
+
+Configure in Settings → Playback → **Up Next**. Mode + countdown duration are independent. The next-video selection respects the current playlist / category / collection context, so playing from a playlist queues the next playlist entry; playing from "All Videos" queues the next library video.
+
+## Backend status
+
+If the Python backend dies mid-session (crash, OOM, killed externally), a banner appears at the top of the window: **"Backend not responding"** with **Restart Backend** + **View Logs** buttons. The poll runs every 5 seconds. Most features survive — playback continues — but thumbnails / metadata / VR server stop working until the backend is back.

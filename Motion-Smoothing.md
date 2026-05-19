@@ -30,6 +30,16 @@ A configurable maximum device speed (position-units per second). Prevents imposs
 - **100-500**: Progressively restricts maximum speed
 - Useful for scripts with very fast spikes that cause mechanical stress
 
+## Buttplug Linear Output
+
+Settings → Playback → **Buttplug Linear Output** has three tuning knobs that shape how FunSync drives Buttplug.io linear devices (KEON, Vorze Piston, NimbleStroker, etc.):
+
+- **Strategy** — *Action-boundary* (default) or *Interpolated*. Action-boundary issues one `LinearCmd` per script action and lets the device interpolate (matches MultiFunPlayer's default behaviour). Interpolated computes positions at the sync engine's tick rate and streams smaller commands more frequently — better for very smooth content but uses more BLE bandwidth.
+- **Lookahead** — *0-200 ms* (default 60). Only meaningful in Action-boundary mode. How far ahead the engine queues the next move so it arrives at the device before the trigger time. Higher = more network slack but slower response to seeks.
+- **Min Stroke** — *0-200 ms* (default 60). Floor on the duration of any single move command. Below this, FunSync collapses sub-floor moves so a tight cluster of actions doesn't overwhelm the BLE stack.
+
+Lookahead + Min Stroke fields visually dim when Strategy is set to Interpolated, since they don't apply.
+
 ## What It Applies To
 
 - **Buttplug.io linear devices**: KEON, Vorze Piston, NimbleStroker, etc.
