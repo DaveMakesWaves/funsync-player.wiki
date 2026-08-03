@@ -2,6 +2,8 @@
 
 FunSync supports VR playback through two modes: a **content server** (for Quest standalone) and a **companion bridge** (for PCVR).
 
+> **Watching VR on a flat monitor?** See the [[Player]] page's **VR Flatten** and **VR Format panel** sections — the panel handles per-video projection override (planar SBS/TB plus enabled spherical projections equirect-180 and fisheye-180) with FOV slider, drag-to-pan, and apply-to-folder. The Player-tab path doesn't need a headset at all.
+
 ## VR Content Server (Quest Standalone)
 
 FunSync serves your video library directly to HereSphere or DeoVR on your Quest headset over WiFi. No file transfers needed.

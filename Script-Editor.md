@@ -32,20 +32,21 @@ The editor shows an action graph below the video with a centered playhead. Actio
 
 The editor canvas needs focus before keyboard shortcuts work — it auto-focuses when the editor opens, but if you click off it (e.g. into the player controls) you can click back onto the canvas to restore focus. The active editor canvas has a subtle outline.
 
-**Numpad 0-9** (or the regular 0-9 keys) places an action at the current video playhead:
+**Numpad 0-9** (or the regular 0-9 keys) places an action at the current video playhead. Maps to round 10s, matching OpenFunscripter exactly:
 
 | Key | Position |
 |-----|----------|
 | 0 | 0 (fully retracted) |
-| 1 | 11 |
-| 2 | 22 |
-| 3 | 33 |
-| 4 | 44 |
-| 5 | 55 |
-| 6 | 66 |
-| 7 | 77 |
-| 8 | 88 |
-| 9 | 100 (fully extended) |
+| 1 | 10 |
+| 2 | 20 |
+| 3 | 30 |
+| 4 | 40 |
+| 5 | 50 |
+| 6 | 60 |
+| 7 | 70 |
+| 8 | 80 |
+| 9 | 90 |
+| (none) | 100 (fully extended — placed via `9` and then bump up, or via Alt+Click at the very top) |
 
 **Workflow — building a script from scratch:**
 1. Open editor (E) and let it auto-focus the canvas.
@@ -64,6 +65,16 @@ So you never have to manually deselect — just move the playhead between placem
 **Alt+click** on an empty area of the canvas inserts an action at the click position (OFS-style). Useful for placing precisely without seeking the video first.
 
 **Recording mode** — toggle with the recording button in the toolbar to insert actions live during playback at the actual playhead time, without pausing.
+
+### Fast-scripting hotkeys
+
+- **`Q`** — Alternating insert. Places an action at the playhead with the position flipped from the last existing action (≥50 → 0; otherwise → 100). Faster than toggling between numpad 1/9 manually.
+- **`Home`** — Repeat last stroke. Duplicates the trailing two-action up-down pattern at the playhead, preserving delta-time and positions. The two new actions are selected so you can immediately nudge the whole stroke.
+- **`Shift+B` / `Ctrl+B`** — Jump to next / previous bookmark (relative to the playhead). Seeks the video, recenters the graph, toasts the bookmark name.
+- **`[` / `]`** — Step playback speed down / up one preset (`0.25 · 0.5 · 0.75 · 1 · 1.25 · 1.5 · 1.75 · 2×`).
+- **`E`** — Equalize selected. Redistribute the *middle* actions in the selection evenly in time. The first and last `at` timestamps are preserved exactly so the pattern's envelope doesn't drift. No-op for selections under 3 actions.
+- **`End`** — Move single-selected action to the playhead. Useful for nudging a just-placed action that landed slightly off. No-op when 0 or 2+ are selected.
+- **`Ctrl+Alt+Left` / `Ctrl+Alt+Right`** — Select everything strictly before / after the playhead. Replaces the current selection. Great for "delete everything after this point" or "equalize the second half."
 
 ## Navigation (OFS-style arrow keys)
 
@@ -102,7 +113,13 @@ Access via the Modify dropdown:
 - **Remap Range**: Scale positions to new min/max
 - **Offset Time**: Shift all timestamps by N ms
 - **Remove Pauses**: Collapse gaps between action groups
+- **Range Extend**: Stretch or compress the selection in time by a scale factor
 - **Generate Pattern**: Sine, sawtooth, square, triangle, escalating, random
+- **Export Heatmap PNG…**: Render the script's heatmap to a 1200×80 image (matches the player's progress-bar strip exactly) and download as a `.png` next to the funscript stem name.
+
+### Simplify modal
+
+The **Simplify** toolbar button opens a modal with an epsilon slider (0.1–20, step 0.1) and a live preview line: *"Will remove N of M points (keep K)"*. The preview updates as you drag — pick the right epsilon for your script before committing. Applies RDP simplification when you click Apply.
 
 ## Multi-Script Editing
 
@@ -121,8 +138,14 @@ When placing or moving actions via numpad, FunSync sends an HDSP position comman
 
 ## Waveform & Beats
 
-- **W key**: Toggle audio waveform display behind the action graph
-- **Beats button**: Analyze audio using spectral flux onset detection, then generate actions at detected beats with configurable mapping styles
+Three independent audio-analysis overlays on the action graph — turn on whichever combination helps:
+
+- **`W`** — Audio waveform (single band). Mirrored amplitude trace behind the action graph.
+- **`Shift+W`** — Multi-band waveform. Splits the audio into three stacked traces (Low 40–250 Hz / Mid 250 Hz–3 kHz / High 3–12 kHz) with band-specific tints (purple / teal / amber). Voice fundamentals show up in mid, slap transients spike in high, body/impact in low — strong visual signature for audio scripting.
+- **`V`** — Voice-activity track. A thin coloured strip at the top of the draw area that lights up wherever speech is happening. Energy-based stopgap today; a silero-vad backend swap is queued for better accuracy.
+- **Beats button** — Spectral-flux onset detection, then generate actions at detected beats with configurable mapping styles (alternating / sine / energy).
+
+All three can be on at once. Waveform extraction is async — progress shows in the editor status bar; subsequent toggles on the same video are instant from the in-memory cache.
 
 ## Saving
 

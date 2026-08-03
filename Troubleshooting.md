@@ -31,6 +31,24 @@ FunSync is not code-signed yet. On first run:
 
 This is safe — the app is open source and you can verify the code on GitHub.
 
+### Windows Defender flags `funsync-backend.exe` as a virus (`Program:Win32/Wacapew.A!ml`)
+
+This is a **known false positive** that affects almost every PyInstaller-built binary on Windows. The `!ml` suffix means it came from Defender's machine-learning heuristic, not from a real signature match. The model treats unsigned single-file Python bundles as suspicious because malware authors use similar packaging.
+
+**What to do as a user:**
+1. **Verify the source first.** If you downloaded FunSync from anywhere other than the official GitHub releases page (https://github.com/DaveMakesWaves/funsync-player/releases), delete it. Only files from there are vouched-for.
+2. **Restore the file** from Defender quarantine: Windows Security → Virus & threat protection → Protection history → find the FunSync entry → Allow.
+3. **Add the install folder as an exclusion** so Defender stops rescanning it: Windows Security → Virus & threat protection → Manage settings → Add or remove exclusions → Add an exclusion → Folder → pick `C:\Users\<you>\AppData\Local\Programs\funsync-player\` (or wherever you installed it).
+4. **Report the false positive to Microsoft** (helps everyone): https://www.microsoft.com/en-us/wdsi/filesubmission — pick "Submit a file for malware analysis", attach `funsync-backend.exe`, and select "I believe this file should not be detected as malware."
+
+**What we're doing about it:**
+- Starting in **v0.7.x** the backend ships with UPX compression turned off — UPX is the biggest single trigger for Defender's ML model on PyInstaller binaries. Backend grows ~30MB but most reports indicate this alone resolves the detection.
+- The only permanent fix is code-signing the binaries with an EV (Extended Validation) certificate. That's on the long-term roadmap; until then false positives are possible on every new release because each new binary has a different hash that Microsoft has to evaluate from scratch.
+
+### Chrome / Edge blocks the installer download
+
+Right after a new release, browsers sometimes block the setup exe outright ("This file may be dangerous") — the file has no download reputation yet because it's brand new and unsigned. To keep it anyway: open the browser's Downloads list, find the blocked item, and choose **Keep** (Edge: ⋯ → Keep → Show more → Keep anyway). Or use the **portable exe** from the same release — it typically doesn't trip the check. This clears on its own as the file builds reputation.
+
 ### Installer Fails (Symlink Error)
 Enable Windows Developer Mode: Settings → For Developers → Developer Mode → On. Then retry install.
 
@@ -46,7 +64,13 @@ Enable Windows Developer Mode: Settings → For Developers → Developer Mode �
 ### Video won't play
 - Check the file format: MP4 (H.264/H.265), WebM, MKV, AVI, MOV are supported
 - H.265/HEVC requires Windows codec pack on some systems
+- **MKV files that won't play are remuxed automatically** (v0.8.0): if an `.mkv` has playable streams in a container the player can't read, FunSync losslessly repackages it to MP4 on the fly and plays that — you'll see a brief conversion toast the first time per file.
+- **The decode error names the exact reason** (v0.8.0): messages like "H264 High 10 yuv422p not supported" mean the video's bit-depth/profile isn't decodable by the built-in player — re-encode to 8-bit H.264/HEVC yuv420p, or play a different copy.
 - Try a different video to isolate the issue
+
+### Videos won't play on Linux with an NVIDIA card (black screen / decode error) — v0.8.1
+
+Some NVIDIA + Linux driver combinations advertise broken VA-API hardware decoding, which makes files error in FunSync that play fine in VLC. Fix: **Settings → Appearance → Hardware video decoding → off**, then restart the app — playback falls back to software decoding. (This toggle only appears on Linux.)
 
 ### Seek bar thumbnail shows wrong video
 Restart the app — this occurs if thumbnails from the previous video weren't cleared.

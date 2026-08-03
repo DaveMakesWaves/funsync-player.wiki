@@ -5,6 +5,7 @@
 
 **Using FunSync**
 - [[Player]]
+- [[Pop-out and Mini Player]]
 - [[Library]]
 - [[Script Association]]
 - [[Script Variations]]
@@ -12,6 +13,8 @@
 
 **Devices**
 - [[Device Setup]]
+- [[Orgasm Switch]]
+- [[Audience Broadcast]]
 - [[Motion Smoothing]]
 - [[Gap Auto-Skip]]
 

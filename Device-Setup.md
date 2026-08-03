@@ -59,6 +59,9 @@ If previously connected, FunSync auto-connects to Intiface on startup and scans 
 ### Auto-Reconnect
 If the connection drops unexpectedly, FunSync attempts a single reconnect after 2 seconds. If that fails, you'll need to reconnect manually via the UI. (Planned: chained backoff up to 3 attempts.)
 
+### Reload Script
+The Buttplug tab has a **Reload Script** button (v0.8.0) — re-arms the current funscript on all Buttplug devices after a dropout without reloading the video. Use it if a device reconnected mid-video and sits idle.
+
 ## TCode Serial (OSR2 / SR6) — Experimental
 
 Direct USB serial connection for TCode-compatible devices.
@@ -76,7 +79,8 @@ Direct USB serial connection for TCode-compatible devices.
   - Enable / disable toggle
   - Min / max sliders (clamped so max > min)
   - Live readout of the current range
-- 50 ms update rate (20 Hz)
+- **Keyframe-driven output** (v0.8.0+): FunSync sends one timed move per script action — the same model XTPlayer uses — so fast "vibration" sections play at full amplitude instead of flattening out. Pausing halts the stroker in place (no jump to center), and resume continues from where it stopped.
+- **Update rate** dropdown (25/33/50/60 Hz, default 60) — how finely FunSync tracks the script between keyframes. If movement feels janky on an OSR2+, try 50–60 Hz.
 - Auto-reconnect on port loss
 
 ## Autoblow Ultra / VacuGlide 2 — Experimental
@@ -95,6 +99,15 @@ Cloud API connection via device token.
 - VacuGlide: speed-based mapping
 - Latency measurement
 - Offset slider
+
+## Output Limits (per-device floor/ceiling)
+
+Every device type has an **Output Limit** — a hard clamp on the position range FunSync will ever send (v0.8.0):
+
+- Set the floor and ceiling sliders on the device's tab (e.g. 20–80%).
+- Script positions are remapped into that window before they reach the device, on every playback path — normal sync, the [[Orgasm Switch]], everything.
+- Different from the Handy's **Stroke Range**: Stroke Range is the device's own physical zone setting; the Output Limit is applied by FunSync and works for all device types.
+- Defaults to full range (0–100), i.e. off.
 
 ## Multiple Devices
 

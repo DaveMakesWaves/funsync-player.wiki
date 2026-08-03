@@ -19,12 +19,17 @@
 | I | Info overlay |
 | R | Cycle aspect ratio |
 | Shift+R | Cycle VR-flatten (Off → Left eye → Right eye → Off) |
+| Ctrl+Shift+R | Open the VR Format panel (manual projection / eye / zoom / apply-to-folder) |
+| Shift+Arrow keys | Pan a spherical VR projection (±10° per press, when equirect/fisheye is active) |
+| Shift+, (&lt;) | Decrease playback speed |
+| Shift+. (&gt;) | Increase playback speed |
 | D | Toggle device simulator |
 | E | Toggle script editor |
 | V | Cycle to next variation |
 | Shift+V | Cycle to previous variation |
 | G | Skip to next action (gap skip) |
 | Shift+G | Skip to previous action |
+| X (hold) | [[Orgasm Switch]] — loop the finisher script while held (or tap to toggle in press-to-finish mode) |
 | A | Set loop point A |
 | B | Set loop point B |
 | Escape | Clear A-B loop |
@@ -62,8 +67,18 @@
 | Ctrl+A | Select all |
 | Ctrl+I | Invert selection |
 | Ctrl+S | Save |
-| W | Toggle waveform |
-| B | Add bookmark |
+| Ctrl+Alt+Left/Right | Select everything before / after the playhead |
+| E | Equalize selected (redistribute middle actions evenly in time) |
+| End | Move single-selected action to playhead |
+| Q | Alternating insert (flips from the previous action's position) |
+| Home | Repeat last stroke (duplicates the trailing up-down pattern) |
+| W | Toggle audio waveform |
+| Shift+W | Toggle multi-band waveform (Low / Mid / High) |
+| V | Toggle voice-activity track |
+| B | Add bookmark at playhead |
+| Shift+B | Jump to next bookmark |
+| Ctrl+B | Jump to previous bookmark |
+| [ / ] | Step playback speed down / up one preset |
 | +/- | Zoom in/out |
 | Escape | Clear selection / close editor |
 

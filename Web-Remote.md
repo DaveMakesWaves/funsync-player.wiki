@@ -22,6 +22,7 @@ You get a native-feeling launcher icon. No store install, no account.
 ## What works from the phone
 
 - **Library**: thumbnails, search, sort by name / duration / speed, VR / scripted filter.
+- **Refresh**: the browse view's refresh button asks the desktop to rescan its sources (v0.8.1) — files you just dropped into a source folder appear on the phone within a few seconds, without touching the desktop.
 - **Groupings**: collections, playlists, categories (view-only — create and edit on the desktop).
 - **Folder browse**: flip into hierarchy mode, navigate your source tree.
 - **Speed stats**: average / max stroke speed as coloured badges.

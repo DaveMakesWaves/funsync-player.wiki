@@ -4,10 +4,13 @@ Welcome to the FunSync Player documentation. FunSync is a free local desktop vid
 
 ## Quick Links
 
-- [[Getting Started]] — Installation and first-time setup
-- [[Player]] — Video playback, controls, heatmap, subtitles
-- [[Library]] — Managing your video library, sources, folder browse, collections
+- [[Getting Started]] — Installation (incl. portable build) and first-time setup
+- [[Player]] — Video playback, controls, heatmap, chapters, subtitles
+- [[Pop-out and Mini Player]] — Detached player window + corner mini player
+- [[Library]] — Managing your video library, sources, folder browse, collections, custom thumbnails
 - [[Device Setup]] — Connecting The Handy, Buttplug.io, TCode, and Autoblow devices
+- [[Orgasm Switch]] — Hold X for a looping finisher script, or press-to-finish
+- [[Audience Broadcast]] — Drive a whole room's Handys from one stream (experimental)
 - [[Script Association]] — Single axis, multi-axis, custom routing
 - [[Script Editor]] — Built-in OFS-style funscript editor
 - [[Script Variations]] — Managing multiple script versions per video
@@ -23,7 +26,13 @@ Welcome to the FunSync Player documentation. FunSync is a free local desktop vid
 
 ## Features Overview
 
-- Video player with heatmap seek bar, thumbnail preview, subtitles, A-B loop
+- Video player with heatmap seek bar, thumbnail preview, chapters, subtitles, A-B loop
+- **Pop-out player window + mini player** — watch on a second screen or in a corner while browsing
+- **Orgasm Switch** — one-key looping finisher script (hold-to-ride or press-to-finish)
+- **Audience Broadcast** (experimental) — one streamer drives every viewer's Handy over Discord/Twitch
+- **Shuffle everywhere** — library, playlists, and queue; custom thumbnails (pick a frame or upload an image)
+- **Two interface styles** — Classic and Modern (same palette, added depth and polish), each in light and dark
+- **Portable Windows build** — run from a USB stick, data travels with the exe
 - Library with thumbnail grid/list, **folder-tree browse mode**, search, playlists, categories, collections
 - Drag-to-reorder sources, per-source enable/disable, hot-plug drive detection, overlap warnings
 - Built-in script editor with beat detection, pattern generator, modifiers, multi-script selector, snap-to-frame

@@ -11,10 +11,19 @@
 
 ### Linux
 
-1. Download the `funsync-player.AppImage` from [GitHub Releases](https://github.com/DaveMakesWaves/funsync-player/releases).
-2. Mark it executable: `chmod +x funsync-player.AppImage`.
-3. Run it: `./funsync-player.AppImage` — or double-click in your file manager.
+1. Download the `FunSync-Player-X.Y.Z.AppImage` from [GitHub Releases](https://github.com/DaveMakesWaves/funsync-player/releases).
+2. Mark it executable: `chmod +x FunSync-Player-*.AppImage`.
+3. Run it: `./FunSync-Player-*.AppImage` — or double-click in your file manager.
 4. Older distros (Ubuntu < 22.04) may need `libfuse2` installed (`sudo apt install libfuse2`).
+
+### Portable (Windows, run from a USB stick)
+
+A portable `.exe` is attached to each release alongside the installer (v0.8.0):
+
+- No installation — run it from anywhere, including a removable drive.
+- All settings and data stay in a folder **next to the exe** instead of the Windows profile, so your library setup travels with the stick.
+- Auto-update is disabled in portable mode (grab new versions manually).
+- Note: the saved Handy connection key is stored unencrypted in portable mode (Windows' encrypted store is tied to the machine profile, which a portable app can't rely on).
 
 ## First Launch
 
@@ -67,7 +76,7 @@ Click the **gear icon** (⚙) next to the Devices button. The Settings modal has
 
 - **Sources** — add, rename, remove, drag-reorder, enable/disable video source folders. Per-source toggle keeps an archive/offline drive in the list without scanning it.
 - **Playback** — Gap Skip mode + threshold, Up Next autoplay countdown, Multi-Axis default playback toggle, Motion Smoothing (Linear / PCHIP / Makima), speed limit, Buttplug linear-strategy + lookahead + min-stroke. Every field has a `↻` reset-to-default button.
-- **Appearance** — Theme (System / Light / Dark) + Language (eight locales). Picking a new language updates the modal AND the rest of the open UI live, no restart.
+- **Appearance** — Theme (System / Light / Dark), **Interface style (Classic / Modern)** — Modern (v0.8.0) keeps the same palette but adds depth, softer corners, and press/hover feedback throughout; Classic is the original look — Language (eight locales, live-switching), and library preview toggles.
 - **Data** — Backup & Recovery (automatic rolling snapshots — manual "Snapshot Now", restore from list, open backup folder), Export & Import (portable `.funsync-backup` zip for moving settings between machines).
 - **Help** — Report a Problem (in-app bug-report dialog that prefills a GitHub issue), Diagnostic Logs (open the folder containing the app log), Keyboard Shortcuts (`?`-overlay), About (version + GitHub + license links).
 

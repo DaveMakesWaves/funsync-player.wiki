@@ -39,6 +39,16 @@ When switching:
 - Editor updates if open
 - Toast notification: "Now playing: Soft"
 
+## Pin a Default Variation
+
+By default the auto-detected main script loads first. To make a different variation the default for a video (v0.8.0):
+
+1. Open the variant dropdown in the player.
+2. Click the **☆** next to the variation you want — it fills to **★** and a toast confirms.
+3. That variation now auto-loads every time you play this video, surviving restarts.
+
+Click the **★** again to clear the pin and return to the automatic default. If the pinned script file goes missing, FunSync quietly falls back to the auto default.
+
 ## Managing Variations
 
 In the player variant dropdown → **"Manage variations..."**:

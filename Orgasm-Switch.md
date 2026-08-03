@@ -1,0 +1,32 @@
+# Orgasm Switch
+
+Hold one key to swap every connected device onto a short, looping "finisher" script mid-video — release to snap back to the main funscript. Modeled on MultiFunPlayer's feature of the same name.
+
+## Setup
+
+1. Pick a finisher script: **Settings → Playback → Orgasm script** → browse to any `.funscript`.
+2. That one script is global — it's reused for every video (MFP-style). Clear it with the ✕ next to the picker.
+3. Press and hold **X** during playback.
+
+If you hold X with no script configured, a toast reminds you to set one.
+
+## Two modes (v0.8.1)
+
+**Settings → Playback → X key behaviour**:
+
+- **Hold to ride** (default) — hold X to loop the finisher, release to return to the main script at the current video position. The video keeps playing underneath the whole time — nothing pauses. Built for edging.
+- **Press to finish** — tap X once to start the finisher looping, tap again to **stop the devices entirely**. No snap-back to the main script; it's meant for actually finishing. Key release is ignored in this mode.
+
+## Device support
+
+Works with **The Handy**, **Buttplug.io** devices, and **T-Code (OSR2/SR6)** simultaneously — whatever is connected gets the finisher. Main stroke axis only (multi-axis finisher bundles may come later).
+
+- **The Handy** plays the finisher through the same cloud path as normal playback: the script is uploaded once (expect a brief pause on the very first press per session — it's cached after that) and the device loops it on its own.
+- **Buttplug / T-Code** devices are driven live on a loop clock that's independent of the video position.
+
+## Details worth knowing
+
+- The finisher respects your per-device **Output Limit** sliders (v0.8.1) and the Handy's Stroke Range — it can't push a device past ranges you've configured.
+- On release (hold mode), the main script re-anchors at the current video time. On the Handy there can be a sub-second gap while the cloud switches scripts back.
+- A hold longer than ~10 minutes ends with the device stopping (the looped upload has a finite length).
+- The X key is ignored while the script editor is focused, so editor work can't trigger it.

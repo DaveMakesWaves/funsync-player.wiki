@@ -9,12 +9,20 @@ Click the **EroScripts** button in the nav bar (between Library/Playlists/Catego
 ## Login
 
 1. Click the EroScripts button to open the panel
-2. Click **Log In**
-3. Enter your EroScripts username and password
-4. If 2FA is enabled, a TOTP code input appears — enter your authenticator code
-5. Session persists across app restarts (stored securely via safeStorage)
+2. Click **Log In** — a small browser window opens pointing at the real EroScripts login page
+3. Sign in using whatever method you have configured on your EroScripts account
+4. The window closes itself once your session cookie is captured; session persists across app restarts (stored securely via safeStorage)
+
+Because the login happens in a real browser context (not a custom form inside the app), every authentication method EroScripts supports works:
+
+- Password + TOTP authenticator app
+- Password + backup code
+- **Password + WebAuthn hardware key** (YubiKey, Titan, etc.)
+- Any future method EroScripts adds (passkeys, OAuth providers, email-link login, etc.)
 
 The EroScripts button turns **green** when logged in.
+
+> **Cloudflare "high load" page** — if EroScripts is under heavy load you'll see a "Server is currently experiencing high load" page instead of the login form. FunSync detects this and surfaces a toast; just close the window and try again in a few seconds. Server 5xx errors are handled the same way.
 
 ## Searching
 
@@ -50,6 +58,6 @@ When you load a video without a funscript, FunSync silently searches EroScripts 
 
 **"Unexpected DOCTYPE" error:** The API returned HTML instead of JSON — usually means the session expired or EroScripts is temporarily down. Try logging out and back in.
 
-**2FA not working:** Enter the current TOTP code from your authenticator app. Codes expire every 30 seconds.
+**2FA not working:** The login window is a real browser tab pointed at EroScripts — whatever flow works in your normal browser should work here. If your hardware key isn't being prompted, click in the window so it has focus before tapping the key. Backup codes work too (they didn't in the older in-app form).
 
 **No results:** Try shorter or different search terms. EroScripts search returns posts, not just topic titles.
