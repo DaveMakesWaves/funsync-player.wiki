@@ -7,6 +7,7 @@
 - [[Player]]
 - [[Pop-out and Mini Player]]
 - [[Library]]
+- [[Playlists]]
 - [[Script Association]]
 - [[Script Variations]]
 - [[Script Editor]]

@@ -39,7 +39,7 @@ FunSync connects to [Intiface Central](https://intiface.com/central/) which mana
 ### Per-Device Controls
 
 Each connected device shows a card with:
-- **Capability badges**: Linear (blue), Vibrate (purple), Rotate (cyan), E-Stim (orange)
+- **Capability badges**: Linear (blue), Vibrate (purple), Rotate (cyan), E-Stim (orange), Machine (flywheel devices, v0.9.0)
 - **Test button**: sends a brief test movement to verify the connection
 - **Source**: Main Script / Follow Custom Routing / specific axis
 - **Mode** (vibrate/rotate/e-stim): Speed, Position, or Hybrid mapping
@@ -52,6 +52,27 @@ Per-device settings (axis assignment, inversion, vibe/scalar/rotate mode, intens
 - **Ramp-up**: 2-second gradual increase on play/seek (enabled by default)
 - **Emergency stop**: pause immediately zeros all e-stim
 - Per-device settings saved by device index (supports identical devices)
+
+### Fuck machines (flywheel), v0.9.0
+
+Machines like the **Hismith** and **Auxfun** report a Buttplug output type called `Oscillate`. FunSync drives them; most players do not.
+
+**You do not need a special script.** A normal single axis funscript works, with no setup.
+
+The reason there is a setting at all: a machine cannot change its stroke length, only its speed. So a script position of 90 does not mean "go deep", it would mean "90% power". Feeding raw positions to a machine is what makes them lurch unpredictably.
+
+- **Speed mode (default)** reads the stroke *rate* out of your script and drives the machine with that. This is the one you want
+- **Position mode** passes the script value straight through as power. Only correct for scripts that have already been converted to power levels
+
+Machines share the **E-Stim Safety** model above rather than the vibrate one, because a flywheel at full power carries real inertia:
+
+- **Max speed cap**, same default as e-stim
+- **Ramp-up** on play and seek, so it eases in rather than slamming to speed
+- **Excluded from the Orgasm Switch** finisher on purpose. The finisher is a sustained hold at high speed, which would bypass the cap and the ramp
+
+A **Machine** badge appears on the device card when one is detected. The test button sends a brief, capped nudge rather than a spin-up.
+
+If a machine connects but does nothing, check the log for a line naming its actual output types. Anything that reports `Oscillate` should work.
 
 ### Auto-Connect
 If previously connected, FunSync auto-connects to Intiface on startup and scans for devices.
@@ -114,7 +135,7 @@ Every device type has an **Output Limit** — a hard clamp on the position range
 All device types work simultaneously:
 - Connect Handy + Buttplug + TCode + Autoblow all at once
 - Each receives commands from the same funscript by default
-- Use [[Script Association|Custom Routing]] to assign different scripts to different devices
+- Use custom routing (see [[Script Association]]) to assign different scripts to different devices
 
 ## Offset / Sync Panel
 

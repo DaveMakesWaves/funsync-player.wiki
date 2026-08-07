@@ -29,6 +29,17 @@ You get a native-feeling launcher icon. No store install, no account.
 - **Play / pause / seek**: tap the timeline.
 - **Device sync**: every device connected to the PC drives from the phone's playback.
 
+## New in v0.9.0 (Web Remote 2.0)
+
+The phone side was rebuilt:
+
+- **Custom player** rather than the browser default
+- **Queue control** from the phone: see what is coming, reorder it, add and remove
+- **Orgasm Switch** can be triggered remotely
+- **Per device offset** sliders, so you can nudge sync without walking back to the desktop
+- **Light theme**, and it follows your desktop theme choice
+- **Search and sort match the desktop exactly**, same algorithm and same options, so a search that works on one works on the other
+
 ## Device sync under the hood
 
 - The phone streams the video via HTTP Range from the same backend that serves the VR content server.

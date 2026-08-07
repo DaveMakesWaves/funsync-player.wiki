@@ -41,6 +41,19 @@ The EroScripts button turns **green** when logged in.
 4. **Auto-rename**: downloaded script is renamed to match your video filename for instant auto-pairing
 5. Script loads immediately if a video is playing
 
+## Search from the Associate Funscript window (v0.9.0)
+
+You do not have to go to the EroScripts panel to find a script. The **Associate Funscript** window has its own search box, so a video with no script can be fixed on the spot:
+
+1. Kebab menu on the video, **Scripts & subtitles ▸ Associate Funscript**
+2. Search by title. It pre-fills from the video's filename
+3. Results show thumbnails, likes and views
+4. Pick one and it downloads and attaches to that video
+
+**Multi axis posts are grouped.** A post carrying a stroke script plus twist, roll or vibe attachments is presented as one result, and downloading it brings the whole set down and wires each file to its axis, rather than making you fetch them one at a time.
+
+**Post tags are saved** against the video when you download a script this way. They are recorded now and not yet shown anywhere, so they are there for later filtering.
+
 ## Auto-Match on Video Load
 
 When you load a video without a funscript, FunSync silently searches EroScripts in the background (after 2 seconds). If a match is found:

@@ -69,7 +69,7 @@ Speed sort options (Avg Speed / Max Speed) are disabled on the Unmatched tab bec
 - **Exact-title precedence** — typing the exact filename puts that video first
 - **Path + collection + category searchable** — hit on the folder/studio name, or on a collection like "Favorites"
 - **"Sorted by relevance" pill** appears next to the sort dropdown while a search is active (ranking overrides the sort column)
-- **Sort options** — Name A-Z/Z-A, Duration, Average Speed, Max Speed (matched tab only)
+- **Sort options** (reworked in v0.9.0) — five fields, each with its own direction toggle: Name, Duration, Date added, Average Speed and Max Speed (speed on the matched tab only). Pick a field to sort by it; click the field again to flip between ascending and descending. The list stays open while you adjust, and each field remembers the direction you last used for it.
 
 Filters, search, sort, and view mode are preserved when navigating to the player and back.
 
@@ -97,7 +97,7 @@ Collections are curated groups of videos (like playlists but for organizing your
 
 ## Playlists
 
-Separate from collections — playlists are for sequential playback.
+Separate from collections — playlists are for sequential playback. Full detail, including resume, watched state and progress, is on the [[Playlists]] page.
 - Create via the Playlists view
 - Add videos via kebab menu → "Add to Playlist"
 - "Play All" auto-advances through the playlist
@@ -112,22 +112,23 @@ Tag videos with colored categories for organization.
 
 ## Kebab Menu
 
-Right-click or click (⋮) on any video for:
-- Associate Funscript / Change Funscript
-- Associate Subtitle / Change Subtitle
-- Add to Playlist
-- Assign Category
-- Add to Library (collection)
-- **Mark as VR / Mark as Flat / Reset VR** — manual override when filename detection gets it wrong. State-aware: the wording reflects what tapping does.
-- **Set thumbnail frame… / Upload thumbnail image… / Reset thumbnail** — custom tiles, see below
-- Open File Location
+Right-click or click (⋮) on any video. Frequent actions sit at the top level; per-video configuration is grouped into expandable sections (v0.9.0):
+
+- **Play next** / **Add to queue**
+- **Organize ▸** — Add to Playlist, Assign Category, Add to Collection
+- **Scripts & subtitles ▸** — Associate/Change/Remove Funscript, Extract embedded axes (when detected), Associate/Change/Remove Subtitle
+- **Thumbnail ▸** — Set thumbnail frame, Upload thumbnail image, Reset (see Custom Thumbnails below)
+- **VR ▸** — Mark as VR / Mark as Flat / Reset (state-aware wording) and VR Format…
+- **Open File Location**
+
+Click a group to expand it in place; opening another closes the first. The menu is never cut off — near screen edges it repositions and can overlay the filter bar. It auto-closes if you scroll away, change tab, or filter.
 
 ## Custom Thumbnails
 
 Two ways to replace a video's auto-generated tile (the default is a frame from the 10% mark):
 
-- **Set thumbnail frame…** (v0.8.0) — a WYSIWYG picker: scrub the slider to any frame and use it. The exact frame you pick is the exact frame you get (v0.8.1), everywhere the tile appears — library grid and list, playlist cards, category cards, and the Up Next card.
-- **Upload thumbnail image…** (v0.8.1) — use your own image (jpg/png/webp), e.g. official cover art. The image is imported and downscaled into FunSync's own cache, so the original file can move or be deleted afterwards.
+- **Set thumbnail frame…** (v0.8.0) — a WYSIWYG picker: scrub the slider to any frame and use it. The exact frame you pick is the exact frame you get (v0.9.0), everywhere the tile appears — library grid and list, playlist cards, category cards, and the Up Next card.
+- **Upload thumbnail image…** (v0.9.0) — use your own image (jpg/png/webp), e.g. official cover art. The image is imported and downscaled into FunSync's own cache, so the original file can move or be deleted afterwards.
 
 Whichever you set last wins. **Reset thumbnail** returns to the auto-generated frame. Custom choices survive restarts and are included in settings exports.
 
@@ -151,7 +152,7 @@ For richer per-video control (projection, eye, zoom, FOV, pan), use the [[Player
 
 ## Loading States
 
-- Animated dots shown during library scan; cards **skeleton-load** their thumbnails (shimmering placeholders) while previews generate — the grid stays clickable the whole time (v0.8.1)
+- Animated dots shown during library scan; cards **skeleton-load** their thumbnails (shimmering placeholders) while previews generate — the grid stays clickable the whole time (v0.9.0)
 - Smooth fade transitions when applying filters
 
 ## Preview toggles
@@ -160,6 +161,14 @@ Two switches in **Settings → Appearance** for large or slow libraries (v0.8.0)
 
 - **Moving previews** — turns off the live video preview on card hover (thumbnails stay). The main lever if a big multi-drive library feels sluggish.
 - **Folder previews** — turns off the thumbnail mosaic on folder cards in folder-browse mode (plain folder icons instead).
+
+## Heat strip on tiles (v0.9.0)
+
+Opt in from **Settings → Appearance**. Each tile with a script gets a slim heat strip along the bottom, so you can tell how intense a script is before you open it. Same colour scale as the heatmap on the seek bar.
+
+## Hide duplicate names (v0.9.0)
+
+A toggle in **Settings → Library**. When on, videos with exactly the same filename are collapsed so only one appears. Useful if the same file lives in more than one source folder. Matching is on the name only, so different videos that happen to share a name are also collapsed.
 
 ## Multi-Axis Default
 

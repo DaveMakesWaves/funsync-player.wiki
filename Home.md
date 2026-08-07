@@ -8,7 +8,8 @@ Welcome to the FunSync Player documentation. FunSync is a free local desktop vid
 - [[Player]] — Video playback, controls, heatmap, chapters, subtitles
 - [[Pop-out and Mini Player]] — Detached player window + corner mini player
 - [[Library]] — Managing your video library, sources, folder browse, collections, custom thumbnails
-- [[Device Setup]] — Connecting The Handy, Buttplug.io, TCode, and Autoblow devices
+- [[Playlists]] — Sequential playback, resume where you left off, watched state and progress
+- [[Device Setup]] — Connecting The Handy, Buttplug.io, TCode, Autoblow and fuck machines
 - [[Orgasm Switch]] — Hold X for a looping finisher script, or press-to-finish
 - [[Audience Broadcast]] — Drive a whole room's Handys from one stream (experimental)
 - [[Script Association]] — Single axis, multi-axis, custom routing

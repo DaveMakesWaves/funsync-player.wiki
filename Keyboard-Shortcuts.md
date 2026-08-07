@@ -12,6 +12,8 @@
 | Up Arrow | Volume up |
 | Down Arrow | Volume down |
 | M | Mute / Unmute |
+| N | Next video (playlists only) |
+| P | Previous video (playlists only) |
 | F / F11 | Toggle fullscreen |
 | O | Open file (native dialog) |
 | H | Toggle connection panel |
