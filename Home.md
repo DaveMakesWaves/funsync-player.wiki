@@ -19,6 +19,7 @@ Welcome to the FunSync Player documentation. FunSync is a free local desktop vid
 - [[Web Remote]] — Control FunSync from your phone on the same WiFi
 - [[Session Card]] — Status card + VR ↔ Web Remote handover
 - [[Gap Auto-Skip]] — Automatic gap detection and skipping
+- [[Gap Filler]] — Play gentle strokes through blank stretches instead of skipping them
 - [[Motion Smoothing]] — PCHIP/Makima interpolation for Buttplug devices
 - [[EroScripts Integration]] — Search and download scripts from EroScripts
 - [[Multi-Language]] — Eight UI languages, auto-detect on first launch

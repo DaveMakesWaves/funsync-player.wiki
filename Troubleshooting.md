@@ -121,10 +121,14 @@ This used to linger — the WiFi path stayed "connected" after you switched the 
 - Auto-reconnect currently makes a single attempt after 2s — if Intiface is still unavailable, reconnect manually
 
 ### Device connected but nothing happens
-- Click the "Test" button on the device card to verify commands are reaching it
+- Click the "Test" button on the device card to verify commands are reaching it. On v0.9.1+ the test reports a failure when the command is rejected; **on earlier versions it always claimed success**, so a passing test there proved nothing
+- On a fuck machine, the v0.9.1 test ramps hard enough to actually turn the flywheel. Earlier versions sent a level below the stiction point, so a perfectly working machine tested silent
 - Check the Source dropdown — ensure it's set to "Main Script" (not a specific axis with no data)
 - Verify a funscript is loaded (heatmap visible on seek bar)
 - Check the command activity LED (nav bar) — it should pulse during playback
+
+### Vibration or e-stim intensity does not match the script's speed
+Fixed in v0.9.1. Intensity in **Speed** and **Intensity** modes was derived from how densely the script was written rather than how fast it actually moved, so the same motion could read as 7% or 21% depending on the scripter's style, and thinly-scripted sections could fall low enough to stop a machine while the script was still going. Position mode was never affected. Update and re-test.
 
 ### E-stim intensity too low/high
 - Check Max Intensity slider in the device card (default 70%)
@@ -198,6 +202,15 @@ Press E key or click the editor toggle button. The editor needs a video loaded.
 
 ## General
 
+### A backend warning banner that will not go away
+Two different causes, both addressed in v0.9.1.
+
+**During a large scan.** The backend used to go silent for up to 25 seconds while registering a big library, and FunSync took that silence to mean it had died. It was busy, not dead. Registration now runs off the main loop, so it keeps answering while it works, and a scan no longer spawns one operating system thread per video.
+
+**On a packaged build.** If the bundled backend was missing, the app quietly fell back to the developer setup and tried to launch Python, which nobody who installed normally has. The result was a permanent banner you could not act on. It now identifies the real problem and tells you what to do — usually reinstall, or check whether antivirus quarantined `funsync-backend.exe` (see the Windows Defender entry above).
+
+The banner was also reworded so it stops reading like an instruction to rescan, and dismissing it now sticks rather than reappearing on the next health check.
+
 ### App slow to start
 Normal — the splash screen shows while the backend starts and library loads. First launch is slower as thumbnails generate.
 
@@ -209,6 +222,15 @@ Settings are stored in `%APPDATA%/funsync-player/config.json` — this survives 
 
 ### External drive associations broken
 If a drive mounts with a different letter, FunSync auto-migrates associations by filename. This should be seamless. If not, manually re-associate via the kebab menu.
+
+### Manual script pairings disappeared after a drive or NAS went offline
+**Fixed in v0.9.1**, and recoverable if it already happened to you.
+
+On versions before v0.9.1, an unreachable source looked the same as one whose files had genuinely been deleted, so the library would clear the "missing" pairings. A sleeping NAS, or a drive slow to mount at startup, could therefore wipe manual funscript associations in bulk.
+
+From v0.9.1 nothing is removed unless the location is reachable **and** confirms the file is gone, and if the check errors it leaves everything alone.
+
+**To recover:** FunSync writes dated snapshots of your data automatically, and they are never modified after they are written. Close FunSync first (it rewrites its config file wholesale on exit, which can overwrite a restore), then ask on the [thread](https://discuss.eroscripts.com/t/309393) or Discord and Dave will walk you through picking the right snapshot. Do not keep scanning in the hope it fixes itself — the pairings are in the snapshot, not on the drive.
 
 ### Update downloaded but not installed
 The auto-updater now requires an explicit "Restart Now" click to install. Closing the app without clicking keeps the download cached — next launch re-offers the install.

@@ -47,6 +47,15 @@
 
 (Slack / Discord / Notion convention; gated on the editor not being open and no input/textarea focused.)
 
+## Library selection
+
+| Key | Action |
+|-----|--------|
+| Ctrl+A | Select every video currently shown |
+| Shift+Click | Select every video between this one and the last one clicked |
+
+Both enter select mode automatically if you were not already in it. Ctrl+A respects the active search, tab and filters, so it selects what you can see rather than the whole library. Added in v0.9.1.
+
 ## Script Editor (when canvas focused)
 
 | Key | Action |

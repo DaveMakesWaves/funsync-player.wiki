@@ -48,6 +48,12 @@ After skipping, a toast appears with an **Undo** button that seeks back to the o
 
 Configure the minimum gap duration (5-60 seconds) in Settings → Playback. Gaps shorter than the threshold are ignored.
 
+## Gap Filler
+
+[[Gap Filler]] is the opposite treatment of the same blank stretches: instead of jumping past them, it plays gentle strokes through them.
+
+**Auto (Countdown) mode disables Gap Filler completely.** Skipping wins, since there is no point filling a gap you are about to skip. Set this to **Off** or **Show Skip Button** if you want filler to work.
+
 ## Custom Routing
 
 Gap skip is **disabled** when Custom Routing is active. Different scripts have different gap patterns — skipping based on the main script's gaps would desync other devices.

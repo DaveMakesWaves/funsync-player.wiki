@@ -40,9 +40,9 @@ FunSync connects to [Intiface Central](https://intiface.com/central/) which mana
 
 Each connected device shows a card with:
 - **Capability badges**: Linear (blue), Vibrate (purple), Rotate (cyan), E-Stim (orange), Machine (flywheel devices, v0.9.0)
-- **Test button**: sends a brief test movement to verify the connection
+- **Test button**: sends a brief test movement to verify the connection. **It tells you when it fails (v0.9.1)** — previously it reported success even when the command was rejected, so a device that could not be driven looked identical to one that worked
 - **Source**: Main Script / Follow Custom Routing / specific axis
-- **Mode** (vibrate/rotate/e-stim): Speed, Position, or Hybrid mapping
+- **Mode** (vibrate/rotate/e-stim): Speed, Position, or Hybrid mapping. **Speed and Intensity modes were wrong before v0.9.1** — intensity followed how densely the script was written rather than how fast it actually moved, so identical motion could read as 7% or 21% depending on the scripter's style, and sparse sections could drop low enough to stop a machine mid-script. Position mode was never affected
 - **Invert**: flip the output direction
 
 Per-device settings (axis assignment, inversion, vibe/scalar/rotate mode, intensity cap, ramp-up) are keyed by `deviceIndex:deviceName`, so they survive reconnects. State for a removed device is cleared so a new device taking a recycled Intiface index doesn't inherit the old one's flags.
@@ -70,7 +70,7 @@ Machines share the **E-Stim Safety** model above rather than the vibrate one, be
 - **Ramp-up** on play and seek, so it eases in rather than slamming to speed
 - **Excluded from the Orgasm Switch** finisher on purpose. The finisher is a sustained hold at high speed, which would bypass the cap and the ramp
 
-A **Machine** badge appears on the device card when one is detected. The test button sends a brief, capped nudge rather than a spin-up.
+A **Machine** badge appears on the device card when one is detected. The test button ramps the machine to a level that will actually turn a flywheel and then stops it, staying within your speed cap (v0.9.1). It previously sent a flat low nudge that was below the stiction point of most machines, so testing a working Hismith produced silence.
 
 If a machine connects but does nothing, check the log for a line naming its actual output types. Anything that reports `Oscillate` should work.
 
@@ -118,7 +118,7 @@ Cloud API connection via device token.
 - Device type auto-detected (Ultra vs VacuGlide)
 - Ultra: position-based script sync (like Handy)
 - VacuGlide: speed-based mapping
-- Latency measurement
+- Latency measurement, and the measured value can be **applied** to the offset in one click (v0.9.1). It takes the median of five probes, and treats a reading of zero as "no reading" rather than a real measurement
 - Offset slider
 
 ## Output Limits (per-device floor/ceiling)

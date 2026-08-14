@@ -24,6 +24,19 @@ FunSync scans one or more source folders to build your library.
 - Videos on disconnected drives are marked unavailable rather than removed
 - Manual associations (funscript, subtitle, variations) auto-migrate across drive-letter changes by filename
 
+**Offline and unreachable sources (v0.9.1):**
+- A source with its toggle **off** is skipped by scans entirely, so an offline NAS or an archive drive costs you nothing and cannot stall a scan
+- A source that is on but not answering is given **800ms** to respond rather than blocking on the network, then greys out. A **Recheck** button brings it back once the drive or NAS is awake
+- Your enable/disable choice is remembered separately from whether a source happens to be reachable, so a NAS dropping off does not silently change what you asked for
+
+**Your manual pairings are safe when a drive is offline (v0.9.1):**
+
+This is worth stating plainly because it used to be untrue. Before v0.9.1, an unreachable source looked identical to one whose files had genuinely been deleted, so the library would tidy up the "missing" script pairings. A sleeping NAS or a drive that was slow to mount could therefore wipe manual funscript associations.
+
+Now nothing is removed unless the location is actually reachable *and* confirms the file is gone, and if the check itself errors it leaves everything alone. The worst case is a stale pairing pointing at a file that really did move, which costs one unmatched video and is trivially fixed. Playlists behave the same way: videos on an offline source stay in the playlist, greyed out and skipped, rather than vanishing.
+
+If you lost associations on an earlier version, they are very likely recoverable from an automatic snapshot — see [[Troubleshooting]].
+
 **Subfolder scanning:**
 - All subfolders are scanned recursively with no depth limit
 - Works with any folder structure: flat, per-video folders, separate scripts subfolders, etc.
@@ -55,6 +68,12 @@ While in folder browse mode, a folder's kebab menu has "Pin as Collection" — s
 
 ### Select All in Folder
 Bulk action: while in folder browse mode with select mode on, "Select all in folder" grabs every video in the current folder for add-to-playlist / category / collection.
+
+### Selecting a range (v0.9.1)
+- **Shift+click** a second video to select everything between it and the first
+- **Ctrl+A** selects every video currently shown, respecting whatever search, tab or filter is active
+
+Both put you into select mode if you were not already in it, so there is no need to turn it on first. The selection tick no longer disappears when the grid redraws.
 
 ## Tabs
 
@@ -105,10 +124,15 @@ Separate from collections — playlists are for sequential playback. Full detail
 
 ## Categories
 
-Tag videos with colored categories for organization.
-- Create categories with custom colors
+Tag videos with coloured categories for organization.
+- Create categories with custom colours
+- **Give a category an icon** (v0.9.1) — pick one of eight shapes, or any emoji from a searchable browser. Works on categories you create *and* ones you already had, via Edit on the category
 - Assign via kebab menu → "Assign Category"
 - Filter by category in the Categories view
+
+Category markers sit in the **top-left** of a video tile (v0.9.1 — they previously sat bottom-left, underneath the duration badge) and are twice the size, so they are readable at a glance rather than a row of small dots. Editing a category updates tiles that are already on screen, without needing a rescan or a view change.
+
+Emoji are bundled with FunSync rather than drawn from your system font, so a category icon looks the same on Windows and Linux, and matches what people see on the EroScripts forum.
 
 ## Kebab Menu
 

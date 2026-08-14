@@ -18,6 +18,7 @@
 - [[Audience Broadcast]]
 - [[Motion Smoothing]]
 - [[Gap Auto-Skip]]
+- [[Gap Filler]]
 
 **Remote access**
 - [[VR Support]]

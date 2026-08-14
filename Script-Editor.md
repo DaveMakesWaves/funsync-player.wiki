@@ -107,8 +107,8 @@ The arrow keys follow OFS conventions: **horizontal = playhead time**, **vertica
 ## Modifiers
 
 Access via the Modify dropdown:
-- **Half Speed**: Double timestamps (slow everything down)
-- **Double Speed**: Halve timestamps (speed everything up)
+- **Half Speed**: Half as many strokes across the same stretch of video
+- **Double Speed**: Twice as many strokes across the same stretch of video
 - **Reverse**: Reverse action order
 - **Remap Range**: Scale positions to new min/max
 - **Offset Time**: Shift all timestamps by N ms
@@ -116,6 +116,8 @@ Access via the Modify dropdown:
 - **Range Extend**: Stretch or compress the selection in time by a scale factor
 - **Generate Pattern**: Sine, sawtooth, square, triangle, escalating, random
 - **Export Heatmap PNG…**: Render the script's heatmap to a 1200×80 image (matches the player's progress-bar strip exactly) and download as a `.png` next to the funscript stem name.
+
+**About Half and Double Speed (fixed in v0.9.1).** Both work in *movements* and keep the selection covering the same span of time — they change how much happens in that time, not where it sits on the timeline. Before v0.9.1 they were broken in opposite ways: Double Speed added points without changing the motion at all, so it did visibly nothing, and Half Speed thinned the script in a way that flattened alternating up/down patterns into a dead line. If you tried these on an earlier version and concluded they did not work, they now do. A selection too short to lose a movement without going flat is returned untouched rather than ruined.
 
 ### Simplify modal
 
