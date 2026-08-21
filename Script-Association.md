@@ -7,6 +7,10 @@ FunSync supports three modes for associating funscripts with videos.
 FunSync automatically pairs scripts by filename:
 - **Exact match**: `video.mp4` ↔ `video.funscript`
 - **Fuzzy match** (98% threshold): catches minor name differences (resolution tags, formatting)
+
+> **Much better in v0.9.2.** Near-identical pairs used to score badly enough to bury the right answer, and the manual association list offered unrelated scripts. Four things changed: numbers are compared by value (so `Episode 02` matches `Episode 2` — previously `Episode 3` outscored it and the app confidently offered the **wrong episode**), accents are folded (`Café` = `Cafe`), release tags and VR boilerplate no longer dominate the score, and a script named for the scene now matches a video carrying release tags. `Scene.Name.2024.1080p.WEB-DL.x265-GROUP` against `Scene Name` went from 26 to 83.
+>
+> Worth knowing: scoring moved for **every** library, not only mis-matched ones, and auto-pairing uses the same path. If something pairs oddly after updating, that is worth reporting.
 - **Same-directory preferred**: if both are in the same folder, they pair even without global uniqueness
 
 ## Manual Association

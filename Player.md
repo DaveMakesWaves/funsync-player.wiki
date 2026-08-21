@@ -74,6 +74,10 @@ Press **D** to toggle the device simulator overlay — a real-time vertical bar 
 
 Useful for verifying sync without a physical device connected.
 
+**v0.9.2:** it now shows what is actually being *played*, not what the script says. It previously drew the authored script, so during a gap it slid flatly down while your devices were stroking [[Gap Filler]] patterns, and during an [[Orgasm Switch]] finisher — which runs on its own clock — it showed nothing meaningful at all. Restyled after OpenFunscripter in FunSync's colours, with an opacity slider in **Settings → Playback** (default 80%).
+
+It still shows *raw* positions, untransformed by per-device settings: range, floor/ceiling, invert and Safety Cap all differ per device, so with several connected there is no single honest value to draw.
+
 ## Aspect Ratio
 
 Press **R** to cycle through aspect ratio modes (fit, fill, stretch, etc.).
@@ -107,22 +111,35 @@ State cycles **Off → Left/Top eye → Right/Bottom eye → Off** and the choic
 ### VR Format panel (manual override)
 
 When auto-detection misses, open the **VR Format** panel:
-- **Keyboard**: `Ctrl+Shift+R`
 - **Player overflow** (`⋮` in the player controls) → **VR Format…** *(only shown for VR-detected videos)*
 - **Library kebab** (`⋮` on a library card) → **VR Format…**
 
 The panel lets you set per-video:
 - **Projection** — pick from Flat (not VR), the four planar stereo packings (SBS half/full, TB half/full), or the disabled "Coming soon" spherical entries (fisheye / equirect / MKX / RF52 / EAC — Phase 2).
 - **Eye** — Left/Right (SBS) or Top/Bottom (TB).
-- **Zoom** — 1.0×–2.0× multiplier on the base crop, for non-standard packings where the natural half-frame view still looks off.
+- **Zoom** — 1.0×–4.0× uniform magnification, the same value as the Ctrl+scroll / pinch gesture below. Move the slider and the video zooms; zoom with the gesture and the slider follows. (Before v0.9.2 this slider drove a one-axis packing correction, so raising it stretched the picture sideways instead of magnifying it. Any value you had set is preserved and still applied, it just no longer has a control.)
 - **Reset to auto** — clears the per-video entry; auto-detection takes over again.
 - **Apply to all in folder** — copies the current configuration to every other video in the same folder. Non-recursive. Shows a confirmation with the count and how many existing per-video settings will be overwritten.
 
 When you change anything in the panel, the current video updates live. Settings persist across app restarts. The lightweight **Mark as VR / Mark as Flat** kebab toggle still exists for users who only want to fix the library filter; the VR Format panel takes precedence when both are set.
 
+### Zooming a VR video (v0.9.2)
+
+Watching VR on a flat screen usually means you want a closer look. Zoom works directly on the video:
+
+- **Ctrl+scroll**, or **pinch on a trackpad** — these are the same thing to the app, so either works with no setup
+- **Ctrl+=** and **Ctrl+-** if you would rather use the keyboard
+- **Ctrl+0** resets
+
+On a **flattened** video (SBS/TB) this magnifies uniformly and you can **drag to pan** once zoomed in. Panning is limited so the picture can never be dragged out of frame, and zooming back out recentres it for you.
+
+On a **spherical** video (equirect / fisheye) zoom narrows the field of view instead, which is the correct way to zoom a projected sphere, and dragging already pans the view.
+
+The zoom is saved per video, so a file reopens where you left it, and it stays in sync with the Zoom slider in the VR Format panel.
+
 ### Looks-like-VR hint
 
-If you load a video whose filename has no recognised VR tag but whose aspect ratio suggests VR (≥3.5:1 for SBS, ≥1.9:1 for mono), a one-time toast nudges you to **Ctrl+Shift+R** to set the format. Per-session, per-video — it won't pester you on the same file twice.
+If you load a video whose filename has no recognised VR tag but whose aspect ratio suggests VR (≥3.5:1 for SBS, ≥1.9:1 for mono), a one-time toast nudges you to set the format from the player menu. Per-session, per-video — it won't pester you on the same file twice.
 
 ### Spherical projections (equirect / fisheye VR180)
 

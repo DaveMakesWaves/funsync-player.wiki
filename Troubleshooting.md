@@ -20,6 +20,8 @@ If the in-app dialog isn't reachable (e.g. the app won't launch), grab the log f
 - Windows: `%APPDATA%\funsync-player\logs\main.log`
 - Linux: `~/.config/funsync-player/logs/main.log`
 
+> **Before pasting a log publicly (v0.9.2):** Settings → **Security** → *Hide media file names in the log* rewrites `D:\VR\Clip Name.mp4` as `D:\VR\[hidden].mp4`. The folder and the extension stay, because that is what makes a log diagnostic — the filename is usually the only revealing line in it. **Off by default**, since a redacted log is simply a worse log when you are only reading your own.
+
 Attach that file to a manually-filed [GitHub Issue](https://github.com/DaveMakesWaves/funsync-player/issues/new).
 
 ## Installation
@@ -199,6 +201,16 @@ Press E key or click the editor toggle button. The editor needs a video loaded.
 - Undo history is per-script and resets when loading a new video
 - Maximum 100 undo steps
 - Switch between scripts: undo history is cached and restored
+
+## Sharing your log
+
+A log is the fastest route to a fix, and Dave asks for one in #bug-reports on Discord. Get it from **Settings → Help → Open log folder**, then take **main.log**.
+
+**What is in it.** The log records the file paths and names of videos you have opened. Your Handy connection key is masked, but filenames are not.
+
+**If you would rather not share those:** Settings → **Security** → **Hide file names in logs** (v0.9.2). It replaces video, script and subtitle names with `[hidden]`, while keeping the folder and the file type, so the log still shows which drive a file was on and whether it was an MKV or an MP4. It is **off by default** and takes effect immediately, no restart. Turn it on, reproduce the problem, then grab the log.
+
+You can also just DM the log rather than posting it publicly.
 
 ## General
 

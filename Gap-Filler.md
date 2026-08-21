@@ -31,6 +31,8 @@ Six, in rough order of intensity:
 | **Drift** | Slow and irregular, wandering |
 | **Pulse** | Short, rhythmic bursts |
 
+> **Fixed in v0.9.2:** `square` was playing as a triangle wave and `sawtooth` was very nearly a flat line — the generator was deleting the point that ends each flat hold. The **Pulse** preset has been affected since it shipped, as has a custom sawtooth, and so was the editor's Generate Pattern. Both are now the shapes they claim to be.
+
 ## Custom
 
 Choosing **Custom** as the pattern exposes the controls directly:
@@ -68,6 +70,14 @@ Filler uses the same "how long is a gap" threshold as Gap Skip unless you set it
 Filler reaches every device FunSync supports, including Handy, Buttplug/Intiface devices, T-Code hardware, and the cloud script upload path used by Handy.
 
 It is generated before your per-device settings are applied, which means **invert, range limits and safety caps all apply to filler exactly as they do to the rest of the script**. A device capped to 40% will not suddenly get full-depth strokes during a gap.
+
+## Testing it without finding a gap
+
+**v0.9.2.** Next to the waveform preview there is a **Test** button: it plays the pattern you have picked through your connected devices in real time, with a playhead sweeping the preview so you can see where you are in the curve.
+
+It goes through the same output path as playback, so your per-device invert, range and Safety Cap all apply — which means the Test button is also the quickest way to notice a setting doing something you did not expect.
+
+It refuses to run while a video is driving your devices (two things writing to one device leaves whichever loses holding a stale value), and it always sends a real stop when it finishes. Cloud-upload devices (Handy, Autoblow) are not included — they play an uploaded script from their own clock, so there is no live position to push.
 
 ## Seeing it
 

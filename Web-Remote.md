@@ -40,6 +40,13 @@ The phone side was rebuilt:
 - **Light theme**, and it follows your desktop theme choice
 - **Search and sort match the desktop exactly**, same algorithm and same options, so a search that works on one works on the other
 
+## New in v0.9.2
+
+- **Devices no longer play on through a seek stall.** During a network seek the phone's video goes quiet while still reporting itself as playing, so the desktop kept driving your toys along the old timeline and then snapped. The desktop now treats a stalling phone as paused and stops on silence.
+- **Seeking is quicker.** Dragging the seek bar is UI-only until you let go — it used to fire a fresh seek on every finger movement, each one cancelling the last one's downloads.
+- **Controls respond immediately** instead of after a dead quarter-second.
+- **Fall back to your browser's own player.** Under the video there is a **Use browser controls** button. It hands the video back to the browser — stock chrome, the browser's own seeking, nothing of ours in between — for when the custom controls misbehave on your phone. The setting is per device, and switching keeps your position. You lose what lives in the overlay: chapter markers, the gap-skip chip and the double-tap ±10s gestures. Device sync is unaffected either way.
+
 ## Device sync under the hood
 
 - The phone streams the video via HTTP Range from the same backend that serves the VR content server.

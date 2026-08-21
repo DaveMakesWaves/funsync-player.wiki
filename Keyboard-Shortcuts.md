@@ -9,6 +9,8 @@
 | Right Arrow | Seek forward 5s |
 | J | Seek back 10s |
 | L | Seek forward 10s |
+| Home | Jump to the start of the video |
+| End | Jump to the end of the video |
 | Up Arrow | Volume up |
 | Down Arrow | Volume down |
 | M | Mute / Unmute |
@@ -20,8 +22,10 @@
 | S | Screenshot |
 | I | Info overlay |
 | R | Cycle aspect ratio |
+| Ctrl+Scroll | Zoom a VR video (trackpad pinch does the same) |
+| Ctrl+= / Ctrl+- | Zoom in / out |
+| Ctrl+0 | Reset zoom |
 | Shift+R | Cycle VR-flatten (Off → Left eye → Right eye → Off) |
-| Ctrl+Shift+R | Open the VR Format panel (manual projection / eye / zoom / apply-to-folder) |
 | Shift+Arrow keys | Pan a spherical VR projection (±10° per press, when equirect/fisheye is active) |
 | Shift+, (&lt;) | Decrease playback speed |
 | Shift+. (&gt;) | Increase playback speed |
@@ -32,6 +36,7 @@
 | G | Skip to next action (gap skip) |
 | Shift+G | Skip to previous action |
 | X (hold) | [[Orgasm Switch]] — loop the finisher script while held (or tap to toggle in press-to-finish mode) |
+| Z (hold) | **Edge Hold** — stop every device while the video keeps playing; release and the script resumes in sync at the current position. Settings → Playback → Edge Hold switches it to press-to-toggle. Works with Handy, Buttplug and T-Code. |
 | A | Set loop point A |
 | B | Set loop point B |
 | Escape | Clear A-B loop |

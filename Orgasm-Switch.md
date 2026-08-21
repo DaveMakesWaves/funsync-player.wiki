@@ -17,6 +17,14 @@ If you hold X with no script configured, a toast reminds you to set one.
 - **Hold to ride** (default) — hold X to loop the finisher, release to return to the main script at the current video position. The video keeps playing underneath the whole time — nothing pauses. Built for edging.
 - **Press to finish** — tap X once to start the finisher looping, tap again to **stop the devices entirely**. No snap-back to the main script; it's meant for actually finishing. Key release is ignored in this mode.
 
+## Edge Hold — the opposite, on Z (v0.9.2)
+
+Hold **Z** and every device stops while the video carries on playing. Release and your script picks back up, in sync, at the current position. It is deliberately next to X so edging and finishing sit together.
+
+- Works with Handy, Buttplug and T-Code
+- **Settings → Playback → Edge Hold** switches it to press-to-toggle, the same choice X has
+- Pressing X while edging hands over to the finisher cleanly — the edge releases first so the Orgasm Switch's own restore works properly
+
 ## Device support
 
 Works with **The Handy**, **Buttplug.io** devices, and **T-Code (OSR2/SR6)** simultaneously — whatever is connected gets the finisher. Main stroke axis only (multi-axis finisher bundles may come later).

@@ -44,11 +44,12 @@ Each connected device shows a card with:
 - **Source**: Main Script / Follow Custom Routing / specific axis
 - **Mode** (vibrate/rotate/e-stim): Speed, Position, or Hybrid mapping. **Speed and Intensity modes were wrong before v0.9.1** — intensity followed how densely the script was written rather than how fast it actually moved, so identical motion could read as 7% or 21% depending on the scripter's style, and sparse sections could drop low enough to stop a machine mid-script. Position mode was never affected
 - **Invert**: flip the output direction
+- **Heater and spray (v0.9.2)**: devices reporting a heater or a spray/dispenser get a manual toggle and button on the card. **Never driven from a script** — a heater is a comfort setting, and a binary dispenser fired per action would empty itself in about a minute. The spray always switches itself off after a short burst, including if the command fails.
 
 Per-device settings (axis assignment, inversion, vibe/scalar/rotate mode, intensity cap, ramp-up) are keyed by `deviceIndex:deviceName`, so they survive reconnects. State for a removed device is cleared so a new device taking a recycled Intiface index doesn't inherit the old one's flags.
 
 ### E-Stim Safety
-- **Max intensity cap**: default 70%, warning at 80%, confirmation at 90%
+- **Safety Cap** (called "Max" before v0.9.2): default 70%, warning at 80%, confirmation at 90%. **Before v0.9.2 it only reached e-stim and machines** — vibrate and rotate were uncapped, so a device driving several outputs at once could feel far stronger than the slider claimed
 - **Ramp-up**: 2-second gradual increase on play/seek (enabled by default)
 - **Emergency stop**: pause immediately zeros all e-stim
 - Per-device settings saved by device index (supports identical devices)
@@ -102,6 +103,19 @@ Direct USB serial connection for TCode-compatible devices.
   - Live readout of the current range
 - **Keyframe-driven output** (v0.8.0+): FunSync sends one timed move per script action — the same model XTPlayer uses — so fast "vibration" sections play at full amplitude instead of flattening out. Pausing halts the stroker in place (no jump to center), and resume continues from where it stopped.
 - **Update rate** dropdown (25/33/50/60 Hz, default 60) — how finely FunSync tracks the script between keyframes. If movement feels janky on an OSR2+, try 50–60 Hz.
+- **Generated motion for axes with no script (v0.9.2)** — for stroke-only scripts, any axis except L0 can be driven without a track of its own. Per axis, a **Motion** dropdown:
+  - **Script only** — the default; nothing is generated
+  - **Follow stroke** — the axis traces the main script
+  - **Random** — smooth wandering motion (gradient noise, not jitter)
+  - **Pattern** — sine, triangle, double bounce, sharp bounce, saw or square
+
+  **Depth** scales the movement around the axis's centre (0% parks it), and a **travel half** option restricts it to the top or bottom of the axis — useful on a mount that can only usefully move one way. Random and Pattern add **speed**. Each mode draws its curve under the controls so you can see the shape before committing.
+
+  A real script for an axis always wins — this only fills in where nothing was written. Generated values pass through your invert, range, floor/ceiling and Safety Cap like scripted ones, and the axis holds position rather than wandering when there is nothing to follow (a long gap, past the end, or no script at all).
+
+  > **Untested on hardware.** Dave does not own a T-Code device. The behaviour follows MultiFunPlayer and XTPlayer and is covered by tests, but nobody has felt it yet — feedback welcome on the thread.
+- **T-Code axis mapping realigned to MultiFunPlayer (v0.9.2)** — suction was mapped to a channel that exists nowhere, `.suck.funscript` files were never detected, and lube and pump both wrote the same channel. Old spellings still resolve, and `video.R0.funscript` works too. **A0/A1 stay ambiguous**: Valve/Suck on Tempest firmware, Suck/Suck-level on TCodeESP32, and nothing on a serial link says which you have flashed — we follow Tempest and MFP.
+- **Stop now stops every driven channel (v0.9.2)** — it used to reset channels nothing drove, skip ones that were, and park vibration at half power. Position axes centre, intensity axes go to zero.
 - Auto-reconnect on port loss
 
 ## Autoblow Ultra / VacuGlide 2 — Experimental
