@@ -7,14 +7,19 @@
 - [[Player]]
 - [[Pop-out and Mini Player]]
 - [[Library]]
+- [[Video Options]]
+- [[Tags]]
 - [[Playlists]]
+- [[Find Duplicates]]
 - [[Script Association]]
 - [[Script Variations]]
 - [[Script Editor]]
+- [[Pattern Library]]
 
 **Devices**
 - [[Device Setup]]
 - [[Orgasm Switch]]
+- [[Edge Hold]]
 - [[Audience Broadcast]]
 - [[Motion Smoothing]]
 - [[Gap Auto-Skip]]
@@ -27,6 +32,7 @@
 
 **Integration**
 - [[EroScripts Integration]]
+- [[Stash]]
 
 **Reference**
 - [[Multi-Language]]

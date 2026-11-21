@@ -5,11 +5,12 @@ Control FunSync from your phone on the same WiFi. The web remote lets you browse
 ## Quick Start
 
 1. Start FunSync on your PC as normal (the backend starts with it).
-2. On your phone (same WiFi), open a browser and visit:
+2. Click **Web Remote** in the nav bar. The window shows the address and a **QR code**.
+3. On your phone (same WiFi), scan the QR code with the camera, or open a browser and type the address:
    `http://<PC-LAN-IP>:5123/remote/`
-   where `<PC-LAN-IP>` is your PC's local IP address (e.g. `192.168.1.119`). The VR tab in the connection panel shows the IP if you're not sure.
-3. Your library loads instantly — browse, search, play.
-4. When you pick a video, the PC-connected devices (Handy / Buttplug / TCode / Autoblow) sync to it automatically.
+   where `<PC-LAN-IP>` is your PC's local IP address (e.g. `192.168.1.119`).
+4. Your library loads instantly — browse, search, play.
+5. When you pick a video, the PC-connected devices (Handy / Buttplug / TCode / Autoblow) sync to it automatically.
 
 ## Install as a PWA (home-screen launcher)
 
@@ -21,7 +22,7 @@ You get a native-feeling launcher icon. No store install, no account.
 
 ## What works from the phone
 
-- **Library**: thumbnails, search, sort by name / duration / speed, VR / scripted filter.
+- **Library**: thumbnails, search, **Sort** (name, date added, duration, speed) and **Filters** (match status, VR, and since v0.10.0 **Tags**: the same Tags filter as the desktop, see [[Tags]]). **Play all** and **Shuffle** play what is shown.
 - **Refresh**: the browse view's refresh button asks the desktop to rescan its sources (v0.8.1) — files you just dropped into a source folder appear on the phone within a few seconds, without touching the desktop.
 - **Groupings**: collections, playlists, categories (view-only — create and edit on the desktop).
 - **Folder browse**: flip into hierarchy mode, navigate your source tree.
@@ -39,6 +40,16 @@ The phone side was rebuilt:
 - **Per device offset** sliders, so you can nudge sync without walking back to the desktop
 - **Light theme**, and it follows your desktop theme choice
 - **Search and sort match the desktop exactly**, same algorithm and same options, so a search that works on one works on the other
+
+## New in v0.10.0
+
+- **The Tags filter** in the filter sheet, returning the same videos as the desktop's.
+- **An Edge button** next to the Orgasm button, for [[Edge Hold]].
+- Variations you added by hand, and the variation you pinned as the default, show on the phone.
+- Playlists play in their own order, and numbered names sort naturally ("Clip 2" before "Clip 10").
+- A short search no longer matches almost the whole library, and the search box has one clear button.
+- Category, playlist and Mark as VR / Flat changes on the desktop reach the phone straight away.
+- When a phone session ends, the PC's own video goes back to its own script and axes.
 
 ## New in v0.9.2
 
@@ -92,7 +103,7 @@ Phone keyboard quirks handled:
 **Phone can't reach the URL**
 - Check the PC and phone are on the same WiFi (not a guest network).
 - On Windows, allow the PC's firewall to let port 5123 accept inbound connections.
-- Use the exact IP shown in FunSync's VR tab — it picks the LAN interface for you.
+- Use the exact address shown in FunSync's Web Remote window (or scan its QR code): it picks the LAN interface for you.
 
 **Library shows but video doesn't play**
 - Make sure the video file is playable on the desktop first — if the desktop can't open it, the phone can't either.
@@ -106,9 +117,10 @@ Phone keyboard quirks handled:
 **"Another source is active" toast on the desktop**
 - Mutex did a handover. The earlier source has been disconnected cleanly. To reverse, reconnect the losing side manually.
 
-## Limitations (v1)
+## Limitations
 
 - Read-only for groupings (collections / playlists / categories) — create and edit them on the desktop.
 - No file uploads.
 - No funscript editing from the phone.
-- Only one phone at a time can drive devices. (Two phones can view; only one can "take over" device sync.)
+- Only one phone or VR headset at a time drives devices. (Two phones can view; only one can "take over" device sync.)
+- [[Stash]] Groups are not on the phone yet.

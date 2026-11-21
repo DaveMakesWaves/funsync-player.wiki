@@ -1,42 +1,68 @@
 # Orgasm Switch
 
-Hold one key to swap every connected device onto a short, looping "finisher" script mid-video — release to snap back to the main funscript. Modeled on MultiFunPlayer's feature of the same name.
+Hold one key to swap every connected device onto a short, looping "finisher" mid-video, and release to snap back to the main funscript. Modeled on MultiFunPlayer's feature of the same name. The finisher can be a script file or, since v0.10.0, a pattern from the [[Pattern Library]].
+
+Its opposite, stopping every device while the video plays on, is [[Edge Hold]] on **Z**.
 
 ## Setup
 
-1. Pick a finisher script: **Settings → Playback → Orgasm script** → browse to any `.funscript`.
-2. That one script is global — it's reused for every video (MFP-style). Clear it with the ✕ next to the picker.
-3. Press and hold **X** during playback.
+**Settings (gear icon) → Playback → Orgasm Switch.**
 
-If you hold X with no script configured, a toast reminds you to set one.
+1. **Source**: **Script file** (the default) or **Pattern**.
+2. With **Script file**: next to **Orgasm Switch script**, click **Configure…** and pick any `.funscript`. That one finisher is global: it is reused for every video (MFP-style). Clear it with the ✕ next to it.
+3. With **Pattern**: click **Set pattern…** and choose one (see [Pattern finisher](#pattern-finisher) below).
+4. Press and hold **X** during playback.
 
-## Two modes (v0.8.1)
+If you press X with nothing set up, a toast reminds you to set it up.
 
-**Settings → Playback → X key behaviour**:
+### Multi-axis and routed finishers
 
-- **Hold to ride** (default) — hold X to loop the finisher, release to return to the main script at the current video position. The video keeps playing underneath the whole time — nothing pauses. Built for edging.
-- **Press to finish** — tap X once to start the finisher looping, tap again to **stop the devices entirely**. No snap-back to the main script; it's meant for actually finishing. Key release is ignored in this mode.
+The **Orgasm Switch Setup** window that **Configure…** opens works like the Associate Funscript window (see [[Script Association]]):
 
-## Edge Hold — the opposite, on Z (v0.9.2)
+- **Single Axis**: one finisher script for every device.
+- **Multi Axis**: a main script plus axis scripts for T-Code devices. The axis scripts should match the main script's length; shorter axes hold their last position.
+- **Custom Routing**: a different finisher per device. The routed setup plays when every routed device is connected. If any is missing, the main script plays on a single axis until they reconnect.
 
-Hold **Z** and every device stops while the video carries on playing. Release and your script picks back up, in sync, at the current position. It is deliberately next to X so edging and finishing sit together.
+## X key behaviour
 
-- Works with Handy, Buttplug and T-Code
-- **Settings → Playback → Edge Hold** switches it to press-to-toggle, the same choice X has
-- Pressing X while edging hands over to the finisher cleanly — the edge releases first so the Orgasm Switch's own restore works properly
+**Settings → Playback → Orgasm Switch → X key behaviour**:
+
+- **Hold to ride (return on release)**, the default: hold X to loop the finisher, release to return to the main script at the current video position. The video keeps playing underneath the whole time; nothing pauses. Built for edging.
+- **Press to finish (stop after)**: tap X once to start the finisher looping, tap again to **stop the devices**. It does not return to the main script; it is meant for actually finishing. Key release is ignored in this mode.
+
+## Pattern finisher
+
+*v0.10.0.* With **Source: Pattern**, X loops a pattern from the [[Pattern Library]] instead of a script file. Your script choice is kept for when you switch back.
+
+- The section shows a one-line summary with a small graph of the pattern, and **Set pattern…** opens the pattern drawer: Quick picks, Group, Pattern, Preview, Speed, Reverse, Range and Test. See [[Pattern Library#pattern-settings-for-x-z-and-the-gap-filler]].
+- There is no default pattern. Until you choose one, X plays your script file as before.
+- **Range → Follow the script** sizes the pattern to the script's own range around the current position, measured each time you press X.
+- An **ending** (from *Endings and finishes*) plays once from the moment you press X, then holds its last position until you let go.
 
 ## Device support
 
-Works with **The Handy**, **Buttplug.io** devices, and **T-Code (OSR2/SR6)** simultaneously — whatever is connected gets the finisher. Main stroke axis only (multi-axis finisher bundles may come later).
+Works with **the Handy**, **Buttplug.io / Intiface** devices and **T-Code (OSR2/SR6)** at the same time: whatever is connected gets the finisher.
 
-- **The Handy** plays the finisher through the same cloud path as normal playback: the script is uploaded once (expect a brief pause on the very first press per session — it's cached after that) and the device loops it on its own.
-- **Buttplug / T-Code** devices are driven live on a loop clock that's independent of the video position.
-- **Over Bluetooth, movement is smooth as of v0.9.1.** The switch used to ask Bluetooth devices to complete a move in less time than a Bluetooth round trip takes, so they were retargeted before finishing and bumped in place instead of stroking. WiFi connections were never affected, which is why the same device could feel fine on one connection and broken on the other.
+- **The Handy** plays the finisher through the same cloud path as normal playback: it is uploaded once (expect a brief pause on the very first press in a session; it is cached after that) and the device loops it on its own. A hold longer than about 10 minutes ends with the device stopping, because the looped upload has a finite length.
+- **Buttplug / T-Code** devices are driven live, on a loop clock that is separate from the video position. Over Bluetooth, movement is smooth since v0.9.1.
+- **Flywheel machines** (Hismith, Auxfun and other Oscillate devices) follow the loop since v0.10.0, ramping up from the press and never past your Max.
+- **E-stim** is never driven by the finisher loop.
+
+## Other ways to trigger it
+
+- **Global hotkey**: Settings → Playback → **Global hotkeys** → **Orgasm Switch** works while another app has focus or FunSync is minimised. From a global hotkey it always toggles: press to start, press again to stop. See [[Keyboard Shortcuts#global-hotkeys]].
+- **Phone**: the [[Web Remote]]'s player has an Orgasm button (and an Edge button next to it).
+- **Pop-out player**: X and Z work in the detached player window. See [[Pop-out and Mini Player]].
 
 ## Details worth knowing
 
-- The finisher respects your per-device **Output Limit** sliders (v0.8.1) and the Handy's Stroke Range — it can't push a device past ranges you've configured.
+- The finisher respects your per-device **Output Limit** (floor and ceiling) and the Handy's **Stroke Range**: it cannot push a device past the ranges you set.
 - On release (hold mode), the main script re-anchors at the current video time. On the Handy there can be a sub-second gap while the cloud switches scripts back.
-- **Releasing into a blank section of script now stops the device (v0.9.1).** Previously the main script had nothing to say at that point, so a vibrator, rotator, e-stim unit or machine simply held whatever the finisher had left it on — most noticeable straight after the finisher, which ends at a sustained high level. Strokers are deliberately left parked where they are rather than snapped to zero, since a stationary stroker is harmless and jerking it to the bottom on every release would be worse.
-- A hold longer than ~10 minutes ends with the device stopping (the looped upload has a finite length).
-- The X key is ignored while the script editor is focused, so editor work can't trigger it.
+- **Releasing into a blank section of script stops the device** (v0.9.1): vibration, rotation, oscillation and e-stim stop instead of holding the finisher's last level. Strokers are deliberately left parked where they are, since a still stroker is harmless and snapping it to the bottom on every release would be worse.
+- **Opening another video ends the Orgasm Switch on every device**, whether you held X or toggled it on (v0.10.0).
+- Pressing X while [[Edge Hold]] is on hands over to the finisher cleanly. Z does nothing while the Orgasm Switch is on.
+- X does nothing while the script editor is open, so editor work cannot trigger it.
+
+## Related
+
+[[Edge Hold]] · [[Pattern Library]] · [[Device Setup]] · [[Keyboard Shortcuts]]

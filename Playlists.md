@@ -4,17 +4,20 @@ Playlists are ordered lists for sequential playback. Collections (see [[Library]
 
 ## Creating and filling
 
-- Create one in the **Playlists** view
-- Add videos from the library kebab menu, **Organize ▸ Add to Playlist**
-- Multi-select in the library to add several at once
+- Create one in the **Playlists** view (**New Playlist**)
+- Add a video from its options: the **⋮** on its library card → **Organise** → tick the playlist (or **New playlist…**). See [[Video Options]]
+- Select several videos in the library and use **Add to Playlist** in the selection bar
 - Reorder in list view by dragging the handle, or with the Move up / Move down buttons (keyboard accessible)
+- **Sort by name** (A-Z or Z-A, v0.10.0) reorders the playlist, with Undo
+- **Select** mode in a playlist (v0.10.0) lets you move or remove several videos at once. Removing them from the playlist never touches the video files
 
 ## Playing
 
 - **Play All** starts at the top and auto-advances
-- **N** and **P** skip to the next and previous video (playlists only, see below)
+- **Loop** and **Shuffle** are toggles on the playlist. Since v0.10.0 they also apply when you start from a card click or **Continue**, not only from Play All
+- **N** and **P** skip to the next and previous video in the list
 - **Up Next** shows a countdown card before the next video starts
-- The queue panel lets you reorder what is coming without touching the playlist itself
+- The queue panel (Shift+Q) lets you reorder what is coming without touching the playlist itself
 
 Auto-detected funscripts (a same-name `.funscript` next to the video) are found when playing from a playlist, not just manually associated ones.
 
@@ -22,13 +25,17 @@ Auto-detected funscripts (a same-name `.funscript` next to the video) are found 
 
 Added in v0.9.0, and only for playlists, not the main library.
 
-Stop part way through a video and FunSync remembers the position. Next time you open it you are offered **Resume** or **Start over**.
+Stop part way through a video and FunSync remembers the position (it is saved every few seconds while a playlist plays, and when you pause, in the pop-out player too). Next time you open that video from the playlist, a **Continue watching?** dialog offers **Resume from 12:34** or **Start over**. Closing the dialog with Escape resumes, so you never lose the position by accident.
+
+When a playlist moves on by itself (Up Next or Play All), the next video simply resumes from its saved position, with a short "Resumed from …" toast. The Up Next card shows **Resume** and **Start over** buttons for that video beforehand.
 
 What you see on the tiles:
 
 - **A tick** on videos you watched to the end
-- **A progress bar** along the bottom of part-watched ones
+- **A progress bar** along the bottom of part-watched ones (switch these off with **Settings → Appearance → Library → Resume progress in playlists**)
 - **A last watched marker** on the playlist, showing where you got to
+
+A video's options also show its progress (**Playback → Progress**: "Watched to 12:30 of 40:00"), with **Reset progress**.
 
 Two things worth knowing about how it decides:
 
@@ -45,13 +52,18 @@ The **Continue** button picks up where you left off. It is slightly smarter than
 
 ### Reset
 
-**Reset progress** clears the ticks, the progress bars and the marker for that playlist. It does not remove any videos.
+**Reset progress** clears the ticks, the progress bars and the marker for that playlist. It does not remove any videos. A video that is in more than one playlist loses its saved position in the others too, since there is one position per video.
 
 ## Shuffle
 
-Shuffle plays **unwatched videos first**, then the watched ones, each half shuffled independently. Watched videos move to the back rather than being dropped, so a playlist you have seen all of still plays.
+Shuffle uses a no-repeats bag: you will not get the same video twice before the list is exhausted. When a shuffled playlist loops, the next round is shuffled again.
 
-There is a no-repeats bag, so you will not get the same video twice before the list is exhausted.
+## Advanced playlist settings
+
+Per playlist, from the playlist's **Advanced playlist settings** button. Both options only change a shuffle, so they are greyed out while Shuffle is off:
+
+- **Give every script an equal turn**: some scripts are used by more than one video, which normally makes them come up more often when shuffling. With this on, each script gets the same chance however many videos share it
+- **Prefer unwatched**: videos you haven't finished play before the ones you have. Watched videos still play, just last
 
 ## Videos on an external drive
 
@@ -67,13 +79,9 @@ While it is unavailable:
 
 Before v0.9.0 these entries were deleted permanently the moment you opened a playlist with the drive unplugged. That is fixed. Absence of a drive is never treated as deletion of a file.
 
-## Advanced playlist settings
+## Stash Groups
 
-Per playlist, from the playlist's Advanced button:
-
-- **Loop** the playlist
-- **Shuffle** on by default
-- **Balance by script** so scripted and unscripted videos are spread through the order rather than clumped
+With [[Stash]] linked, your Stash Groups show in the Playlists view under **From Stash**, as read-only "Stash: *group name*" playlists that follow Stash. **Add to queue** queues a group's videos, and **Copy to my playlists** makes an ordinary playlist from it that you can edit.
 
 ## Related
 

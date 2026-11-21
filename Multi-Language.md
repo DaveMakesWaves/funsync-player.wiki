@@ -31,10 +31,10 @@ If you dismissed accidentally, you can switch from Settings at any time.
 
 When you change languages:
 
-- The Settings modal itself updates live (tab labels, headers, buttons, hints).
-- The script editor toolbar (if open) refreshes its tooltips and dropdowns immediately.
+- The Settings modal itself updates live (area names, headers, buttons, hints).
+- Every open panel updates straight away (v0.10.0), including the script editor toolbar's tooltips and dropdowns.
 - All toasts going forward use the new language.
-- The Help tab's About line, GitHub / License button labels, etc. all flip.
+- The Help area's About line, GitHub / License button labels, etc. all flip.
 
 No restart required.
 
@@ -44,7 +44,10 @@ If you have a phone connected via the [[Web Remote]] (`http://<PC-IP>:5123/remot
 
 ## What's translated
 
-- **Everywhere** in the desktop UI: nav bar, library cards, kebab menus, modals, toasts, settings panel, script editor toolbar, VR modal, EroScripts panel, web remote modal, feedback dialog, Help tab.
+- **Everywhere** in the desktop UI: nav bar, library cards, the video options dialog, modals, toasts, settings panel, script editor toolbar, VR window, EroScripts panel, web remote window, feedback dialog, Help area.
+- **The pop-out windows** too: the pop-out player and the pop-out editor have their own translations (v0.10.0).
+- **Key names** in the `?` shortcut list and in Settings use your language's words (for example Strg and Umschalt in German, v0.10.0).
+- **The pattern library's** 78 pattern names and descriptions.
 - **HereSphere/DeoVR endpoints** stay English (those are machine-to-machine APIs).
 - **Brand names** stay literal: FunSync, Handy, Buttplug.io, Intiface, TCode, Autoblow, HereSphere, DeoVR, EroScripts, GitHub.
 - **Technical identifiers** stay literal: axis codes (`L0`, `R1`, etc.), file extensions, ICU placeholder syntax.
@@ -61,7 +64,7 @@ A regression test (`tests/unit/locale-key-parity.test.js`) keeps every locale in
 
 ## Contributing translations
 
-The translations are machine-assisted with hand-tuning. Native-speaker polish is welcome — open a PR against `renderer/locales/<lang>.json` on GitHub. The locale-parity test catches missing keys or broken placeholders before they merge, so structural mistakes are hard to make.
+Every new string lands in all eight languages at once. The translations are machine-assisted with hand-tuning, and most of the newest strings are machine translations, so corrections are welcome. French uses "vous" throughout. Native-speaker polish is welcome — open a PR against `renderer/locales/<lang>.json` on GitHub. The locale-parity test catches missing keys or broken placeholders before they merge, so structural mistakes are hard to make.
 
 If you find awkward wording in your language, the easiest fix is to:
 

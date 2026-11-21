@@ -20,7 +20,11 @@ Because the login happens in a real browser context (not a custom form inside th
 - **Password + WebAuthn hardware key** (YubiKey, Titan, etc.)
 - Any future method EroScripts adds (passkeys, OAuth providers, email-link login, etc.)
 
-The EroScripts button turns **green** when logged in.
+The EroScripts button turns **green** when logged in. A login that timed out counts as logged out everywhere (v0.10.0); it no longer shows "Connected".
+
+**Searching needs the login** (v0.10.0). Logged out, the panel says "Log in to EroScripts to search."
+
+**Privacy:** FunSync identifies itself to the forum with a browser-style User-Agent that names FunSync Player, and the login cookie is only ever sent to the forum.
 
 > **Cloudflare "high load" page** — if EroScripts is under heavy load you'll see a "Server is currently experiencing high load" page instead of the login form. FunSync detects this and surfaces a toast; just close the window and try again in a few seconds. Server 5xx errors are handled the same way.
 
@@ -30,6 +34,8 @@ The EroScripts button turns **green** when logged in.
 2. Type a search query (video name works best)
 3. Results show: title, creator, likes, views, tags
 4. Click a result to see available script attachments
+
+No results? The panel offers **Search with fewer words**, which drops the last word and searches again. Partial titles often match better than full filenames.
 
 **Auto-search:** If you open the panel while a video is loaded without a funscript, the video name is auto-filled and searched.
 
@@ -41,22 +47,26 @@ The EroScripts button turns **green** when logged in.
 4. **Auto-rename**: downloaded script is renamed to match your video filename for instant auto-pairing
 5. Script loads immediately if a video is playing
 
-## Search from the Associate Funscript window (v0.9.0)
+If a different file already exists under that name, FunSync asks before replacing it (v0.10.0), and the old file goes to the Recycle Bin (Trash on Linux) so you can get it back. A file that is already identical is left alone ("Already up to date"). Zip attachments cannot be opened yet.
 
-You do not have to go to the EroScripts panel to find a script. The **Associate Funscript** window has its own search box, so a video with no script can be fixed on the spot:
+A script downloaded this way remembers its EroScripts post, so its [[Tags]] can be fetched later without searching again.
 
-1. Kebab menu on the video, **Scripts & subtitles ▸ Associate Funscript**
+## Search from a video's options (v0.9.0)
+
+You do not have to go to the EroScripts panel to find a script. A video with no script can be fixed on the spot:
+
+1. Open the video's options (the **⋮** on its card) → **Script** → **Find on EroScripts…** (or **Search EroScripts...** in the Associate Funscript window)
 2. Search by title. It pre-fills from the video's filename
 3. Results show thumbnails, likes and views
-4. Pick one and it downloads and attaches to that video
+4. Pick one and **Download & associate**: it downloads and attaches to that video
 
-**Multi axis posts are grouped.** A post carrying a stroke script plus twist, roll or vibe attachments is presented as one result, and downloading it brings the whole set down and wires each file to its axis, rather than making you fetch them one at a time.
+**Multi axis posts are grouped.** A post carrying a stroke script plus twist, roll or vibe attachments is presented as one result ("Main + 3 axes"), and **Download all** brings the whole set down and wires each file to its axis, rather than making you fetch them one at a time. **Main only** takes just the stroke script.
 
-**Post tags are saved** against the video when you download a script this way. They are recorded now and not yet shown anywhere, so they are there for later filtering.
+**The post is remembered** against the video when you download a script this way. Since v0.10.0 its tags show in the video's [[Tags]] section once you press **Get tags from EroScripts**, and in the library's Tags filter.
 
 ## Auto-Match on Video Load
 
-When you load a video without a funscript, FunSync silently searches EroScripts in the background (after 2 seconds). If a match is found:
+When you load a video without a funscript while you are logged in, FunSync quietly searches EroScripts in the background (after 2 seconds). If a match is found:
 - Toast notification: "Script found: [Title] — Get Script"
 - Click the toast to open the search panel pre-filled with the result
 

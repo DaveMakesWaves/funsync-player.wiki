@@ -5,12 +5,24 @@ The video player is the core of FunSync — custom controls, heatmap seek bar, d
 ## Controls
 
 - **Play/Pause**: Space or K key, center overlay click
-- **Seek bar**: Click to seek, hover for thumbnail preview
+- **Seek**: click the seek bar (hover for a thumbnail preview); Left/Right arrows ±5 s, J/L ±10 s, Shift+Left/Right one frame
 - **Volume**: Up/Down arrows, click volume icon to mute
 - **Fullscreen**: F key, F11, or double-click video
 - **Replay**: When video ends, play button becomes a replay icon — click or press Space to restart
 
 Controls auto-hide after 1.5 seconds of mouse inactivity during playback.
+
+### Opening a video
+
+A video you open from the library loads **paused**, so a single click never sets a device moving on its own. Three settings in **Settings → Playback → Playback** change how a video opens:
+
+- **Start playing on open** (off by default): play straight away instead of loading paused.
+- **Open videos fullscreen** (v0.10.0, off by default): start in fullscreen when you play a video from the library. Escape leaves fullscreen as usual.
+- **Remember playback speed** (off by default): keep the current speed for the next video, instead of starting each one at 1×.
+
+### The ⋮ menu
+
+The **⋮** in the player controls holds: **Playback speed**, **VR Format…** (VR videos only), **Loop video** (also **Shift+L**; a small chip shows while it is on), **Script timeline** and **Heatmap strip** (the overlays below), **Device simulator**, **Picture-in-Picture**, **Pop out player**, **Keyboard shortcuts** and **Fullscreen**.
 
 ## Heatmap
 
@@ -21,6 +33,12 @@ The progress bar shows a color-coded heatmap of the funscript when loaded:
 
 The heatmap is visible before first play (preview mode) and on seek bar hover. Hidden during active playback to keep the UI clean.
 
+### Script timeline and heatmap strip
+
+Two optional overlays, switched on from the player's **⋮** menu: **Script timeline** (the script's line scrolling past a cursor, like a small editor view) and **Heatmap strip** (the heatmap as a strip over the video, in the same colours as the seek bar since v0.10.0).
+
+In **Settings → Playback → Playback**: **Overlay opacity** sets how solid both look (default 80%), and **Playhead on the heatmap strip** (off by default) draws a line on the strip at the current position.
+
 ## Thumbnail Preview
 
 Hover over the seek bar to see a live thumbnail preview of the video at that position. Uses a separate video decoder element with 150ms throttle to avoid playback stuttering.
@@ -28,9 +46,10 @@ Hover over the seek bar to see a live thumbnail preview of the video at that pos
 ## Subtitles
 
 - Drag-and-drop `.srt` or `.vtt` files onto the player
-- Or associate via library kebab menu
+- Or pair one from the video's options (⋮ on its library card) → **Subtitles** → **Associate Subtitle**
 - SRT files auto-converted to WebVTT for HTML5 compatibility
 - Subtitle badge (orange captions icon) appears when subtitles are loaded
+- Subtitles embedded inside an MKV file are not supported yet; use a separate `.srt` or `.vtt` file
 
 ## A-B Loop
 
@@ -43,13 +62,17 @@ Hover over the seek bar to see a live thumbnail preview of the video at that pos
 
 If a funscript carries chapter or bookmark metadata (as many scripters embed), FunSync surfaces it on the seek bar: chapter segments with hover tooltips showing their names, click to jump. Bookmarks appear as markers and also show as lines in the [[Script Editor]]. No configuration — it appears automatically when the loaded script has the metadata.
 
+Keys: **,** and **.** jump to the previous / next chapter; **Shift+B** and **Ctrl+B** to the previous / next bookmark.
+
+With [[Stash]] linked, the scene's **Stash markers** show on the chapter strip too, named "Stash marker: …".
+
 ## Pop-out & Mini Player
 
-The player can detach into its own window (browse the library while it plays on another monitor), and leaving the player view mid-playback docks the video into a corner mini player instead of stopping. Both on their own page: [[Pop-out and Mini Player]].
+The player can detach into its own window (browse the library while it plays on another monitor), and with **Keep playing while browsing** on (Settings → Playback; off on new installs), leaving the player view mid-playback docks the video into a corner mini player instead of stopping. Both on their own page: [[Pop-out and Mini Player]].
 
 ## Orgasm Switch
 
-Hold **X** to swap all connected devices onto a looping finisher script, release to snap back — see [[Orgasm Switch]] for setup and the press-to-finish mode.
+Hold **X** to swap all connected devices onto a looping finisher (a script or a pattern), release to snap back — see [[Orgasm Switch]] for setup and the press-to-finish mode. Hold **Z** to stop every device while the video plays on — see [[Edge Hold]].
 
 ## Funscript Badge
 
@@ -61,20 +84,20 @@ Shows in the player controls when a funscript is loaded:
 ## Variant Selector
 
 Appears next to the funscript badge when multiple script versions exist:
-- Click to open dropdown of available variants
+- Click to open dropdown of available variants. Each is named after its script, the main one is marked *main*, and the one playing is highlighted
 - V key cycles forward, Shift+V backward
 - "Manage variations..." for rename/delete
 
 ## Device Simulator
 
-Press **D** to toggle the device simulator overlay — a real-time vertical bar showing:
+Press **D** (or use **⋮ → Device simulator**) to toggle the device simulator overlay — a real-time vertical bar showing:
 - Current stroke position (0-100)
 - Speed indicator
 - Visual representation of what the device is doing
 
 Useful for verifying sync without a physical device connected.
 
-**v0.9.2:** it now shows what is actually being *played*, not what the script says. It previously drew the authored script, so during a gap it slid flatly down while your devices were stroking [[Gap Filler]] patterns, and during an [[Orgasm Switch]] finisher — which runs on its own clock — it showed nothing meaningful at all. Restyled after OpenFunscripter in FunSync's colours, with an opacity slider in **Settings → Playback** (default 80%).
+**v0.9.2:** it now shows what is actually being *played*, not what the script says. It previously drew the authored script, so during a gap it slid flatly down while your devices were stroking [[Gap Filler]] patterns, and during an [[Orgasm Switch]] finisher — which runs on its own clock — it showed nothing meaningful at all. Restyled after OpenFunscripter in FunSync's colours, with **Device simulator opacity** in **Settings → Playback → Playback** (default 80%).
 
 It still shows *raw* positions, untransformed by per-device settings: range, floor/ceiling, invert and Safety Cap all differ per device, so with several connected there is no single honest value to draw.
 
@@ -94,9 +117,9 @@ Presets: `0.25× · 0.5× · 0.75× · 1× · 1.25× · 1.5× · 1.75× · 2×`
 
 The chip is **hidden at 1×** so the controls bar stays clean during normal-speed playback. It only surfaces when you're in a non-default state — that's how you can tell at a glance whether you're at normal speed without scanning a permanent indicator.
 
-Speed resets to 1× whenever you load a new video, and audio is pitch-corrected automatically by the browser.
+Speed resets to 1× whenever you load a new video (unless **Settings → Playback → Remember playback speed** is on), and audio is pitch-corrected automatically by the browser.
 
-**Device sync at non-1× speeds:** The Handy switches from HSSP (cloud-scheduled) to HDSP (polled per-tick) automatically — the cloud schedules HSSP at 1.0× regardless of your video, so polled mode is the only way to follow rate changes. Buttplug.io, TCode and Autoblow devices follow the rate natively. Funscript timing stays matched at every rate: the engine reads `video.currentTime` rather than wall-clock time.
+**Device sync at non-1× speeds:** The Handy switches from HSSP (cloud-scheduled) to HDSP (positions sent as the video plays) automatically — the cloud schedules HSSP at 1.0× regardless of your video, so this is the only way to follow rate changes. **Fixed in v0.10.0:** from v0.8.0 to v0.9.2 the Handy stopped at any speed other than 1×. Buttplug.io, TCode and Autoblow devices follow the rate natively. Funscript timing stays matched at every rate: the engine follows the video's own clock rather than wall-clock time.
 
 ## VR Flatten (watch VR on a flat screen)
 
@@ -105,14 +128,15 @@ Press **Shift+R** to crop a side-by-side or top/bottom VR video down to a single
 State cycles **Off → Left/Top eye → Right/Bottom eye → Off** and the choice is remembered per-video — reopen the same file later and it restores automatically.
 
 - Stereo packing is detected from the filename (`_LR`, `_180x180_3dh`, `_TB`, etc.). If nothing is detected, a toast says **"No VR stereo packing detected on this video"** and nothing changes.
+- A mono (single-eye) 180 video is left whole: since v0.10.0 Shift+R no longer halves it.
 - Fisheye / equirect / MKX / RF52 / EAC files are deliberately skipped — flattening those needs 3D unprojection, not just a crop, so the quick toggle is a no-op on them (a WebGL pipeline for these is queued as Phase 2).
 - Implementation is a CSS transform on the video element, so there's no decoder cost — toggling is instant and doesn't affect playback.
 
 ### VR Format panel (manual override)
 
 When auto-detection misses, open the **VR Format** panel:
-- **Player overflow** (`⋮` in the player controls) → **VR Format…** *(only shown for VR-detected videos)*
-- **Library kebab** (`⋮` on a library card) → **VR Format…**
+- **Player overflow** (`⋮` in the player controls) → **VR Format…** *(shown for videos the app counts as VR, including square over-under files since v0.10.0)*
+- **Library**: the video's options (`⋮` on a library card) → **VR** → **VR Format…** (see [[Video Options]])
 
 The panel lets you set per-video:
 - **Projection** — pick from Flat (not VR), the four planar stereo packings (SBS half/full, TB half/full), or the disabled "Coming soon" spherical entries (fisheye / equirect / MKX / RF52 / EAC — Phase 2).
@@ -121,7 +145,7 @@ The panel lets you set per-video:
 - **Reset to auto** — clears the per-video entry; auto-detection takes over again.
 - **Apply to all in folder** — copies the current configuration to every other video in the same folder. Non-recursive. Shows a confirmation with the count and how many existing per-video settings will be overwritten.
 
-When you change anything in the panel, the current video updates live. Settings persist across app restarts. The lightweight **Mark as VR / Mark as Flat** kebab toggle still exists for users who only want to fix the library filter; the VR Format panel takes precedence when both are set.
+When you change anything in the panel, the current video updates live. Settings persist across app restarts. The lightweight VR / Flat choice in the video's options (**VR → This video is**: Automatic, VR or Flat) still exists for users who only want to fix the library filter; the VR Format panel takes precedence when both are set.
 
 ### Zooming a VR video (v0.9.2)
 
@@ -130,6 +154,8 @@ Watching VR on a flat screen usually means you want a closer look. Zoom works di
 - **Ctrl+scroll**, or **pinch on a trackpad** — these are the same thing to the app, so either works with no setup
 - **Ctrl+=** and **Ctrl+-** if you would rather use the keyboard
 - **Ctrl+0** resets
+
+These three keys zoom the video only while a VR video is open in the player. Everywhere else they change the **interface size** (Settings → Appearance → Interface size); v0.9.2 had taken them for VR zoom everywhere, and v0.10.0 gave them back.
 
 On a **flattened** video (SBS/TB) this magnifies uniformly and you can **drag to pan** once zoomed in. Panning is limited so the picture can never be dragged out of frame, and zooming back out recentres it for you.
 
@@ -152,6 +178,7 @@ When a spherical projection is active you get extra controls:
 - **Double-click** — recenters the view (yaw and pitch back to 0).
 - **Shift+Arrow keys** — pan ±10° per press from the keyboard.
 - **Recenter view** button inside the panel — same as double-click.
+- **Rotate 180°** — for footage from a camera rig mounted upside down.
 
 All settings (projection, eye, FOV, yaw, pitch) persist per-video. The renderer uses zero-copy texture upload on hardware-decoded sources (Windows / Linux Chromium), so playback cost is essentially unchanged from native playback. Apply-to-folder copies the entire config including FOV and pan — useful when a studio's whole rip pack uses identical encoding.
 
@@ -169,10 +196,17 @@ Press **I** to toggle the info overlay showing video metadata (resolution, codec
 
 When a video reaches its trailing edge (the last action, or end-of-file if there's no funscript), an **Up Next** card slides in showing the next video in the queue plus a countdown.
 
-- **Auto** mode (default): the countdown ticks down (default 10 s), then auto-plays the next.
-- **Off**: card never appears.
+- **Show countdown card** (default): the countdown ticks down (3-20 s, default 10), then moves on to the next video. Hover the card to pause the countdown; click × or press Esc to dismiss it.
+- **Off**: the card never appears.
 
-Configure in Settings → Playback → **Up Next**. Mode + countdown duration are independent. The next-video selection respects the current playlist / category / collection context, so playing from a playlist queues the next playlist entry; playing from "All Videos" queues the next library video.
+Configure in **Settings → Playback → Up Next**. In the same group:
+- **Auto-play the next video** (off by default): when Up Next or the queue moves on by itself, start the next video playing instead of loading it paused. Pressing **N** / **P** or a next / previous button always plays.
+- **Random script variation**: see [[Script Variations]].
+ The next-video selection respects the current playlist / category / collection context, so playing from a playlist queues the next playlist entry; playing from "All Videos" queues the next library video. **N** and **P** follow the videos you added with **Add to queue** first. In a playlist, when the next video has a saved position, the card offers **Resume** or **Start over** (see [[Playlists]]).
+
+## A video that will not play
+
+If a video cannot be played, FunSync shows one message naming the file, and puts the reason in the log (main.log). A video whose picture cannot be decoded (HEVC 4:4:4, for example) says so since v0.10.0, instead of playing sound over a black screen. See [[Troubleshooting#video-playback]].
 
 ## Backend status
 
