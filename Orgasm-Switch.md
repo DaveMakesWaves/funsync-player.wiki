@@ -48,6 +48,12 @@ Works with **the Handy**, **Buttplug.io / Intiface** devices and **T-Code (OSR2/
 - **Flywheel machines** (Hismith, Auxfun and other Oscillate devices) follow the loop since v0.10.0, ramping up from the press and never past your Max.
 - **E-stim** is never driven by the finisher loop.
 
+## Into the next video (v0.11.0)
+
+By default a new video ends X, as a second press does, and the new video's script plays. **Settings → Device motion → Orgasm Switch → Keep X on into the next video** keeps the finisher playing instead (handy while a queue plays on). A faint note on the video says how to start its script: **Release X to start the script** (held) or **Press X to stop the device** (toggled). A video started from the phone or a headset always ends X.
+
+Changing variation (**V**) while X is held waits too: the finisher plays on, and letting go puts the new variation on.
+
 ## Other ways to trigger it
 
 - **Global hotkey**: Settings → Playback → **Global hotkeys** → **Orgasm Switch** works while another app has focus or FunSync is minimised. From a global hotkey it always toggles: press to start, press again to stop. See [[Keyboard Shortcuts#global-hotkeys]].

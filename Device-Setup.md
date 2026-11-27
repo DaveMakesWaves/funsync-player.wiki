@@ -105,6 +105,14 @@ A **Machine** badge appears on the device card when one is detected. The Test bu
 
 If a machine connects but does nothing, check the log for a line naming its actual output types. Anything that reports `Oscillate` should work.
 
+### Sync test for Bluetooth toys (v0.11.0)
+
+Bluetooth toys answer a little late, and how late depends on the toy and the connection. **Devices → Buttplug → Sync test…**: **1. Measure** times your toy's answers through Intiface; **2. Feel it** plays it against a flash so you can feel whether it is early or late. Keep the offset that feels right. Stop all (Shift+Space) ends the test.
+
+### Vibrators during script holds (v0.11.0)
+
+When the script stands still, a vibrator now stops instead of humming at its last level. For a device on Hybrid, **Hybrid fades to off during holds** (Devices → Buttplug) fades it out over about half a second instead.
+
 ### Auto-Connect
 If previously connected, FunSync auto-connects to Intiface on startup and scans for devices.
 
@@ -206,6 +214,10 @@ The **Sync** tab shows the offsets for every device in one place.
 **This video** (v0.10.0): an extra offset for the video that is playing, added on top of every device's own offset while it plays, in VR too. Negative fires earlier. It is saved for that video only, and also shows in the VR window and in the video's options (Playback → Sync Offset). **Reset** clears it.
 
 The **VR offset** (in the VR window) applies only when VR is driving playback, and stacks on top of each device's own offset. See [[VR Support]].
+
+## The Devices pill and the start-up toast (v0.11.0)
+
+The top bar's **Devices** pill says what is connected (a dot and the names); click it for the device panel. At start-up, one toast names the devices that connected by themselves.
 
 ## Command Activity Indicator
 

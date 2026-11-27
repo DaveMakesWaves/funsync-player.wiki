@@ -100,6 +100,14 @@ Click the **gear icon** (⚙) next to the Devices button. Settings opens with a 
 - **Security**: **Hide file names in logs**, for when you share a log (see [[Troubleshooting]]).
 - **Help**: Report a Problem (in-app bug-report dialog that prefills a GitHub issue), Diagnostic Logs (open the folder containing the app log), Keyboard Shortcuts (the `?` overlay), About (version, GitHub and license links), and Support the project (Discord and Ko-fi links).
 
+### Finding a setting (v0.11.0)
+
+Type in **Search settings** at the top of Settings to find any setting by what it does, in your language, including the ones that live elsewhere in the app.
+
+### Backups and your keys (v0.11.0)
+
+**Settings → Data & privacy → Export Backup File** leaves your Handy key, EroScripts login, Autoblow token and Audience keys out of the file unless you tick **Include keys and logins**. Leave it unticked for a backup you send someone, for support say, so it can't be used to get into your accounts.
+
 ### Filing a bug report
 
 Settings → Help → **Report a problem** opens a dialog that bundles the app version, OS and the last ~80 lines of the app log. You see and can edit every field before sending. Three send paths: **Open GitHub Issue** (a prefilled issue in your browser), **Copy to clipboard**, or **Save to file**. Nothing leaves your machine without your click.

@@ -4,6 +4,16 @@ Welcome to the FunSync Player documentation. FunSync is a free local desktop vid
 
 This wiki describes **v0.10.0**.
 
+## New in v0.11.0
+
+- **[[Script Player]]:** play a script with no video, and keep it playing while you watch something else
+- **[[EroScripts Tab]]:** browse, search and save feeds, filter by tags, and download a post's script and its video into your library
+- **Every axis at once** in the [[Script Editor]], with New axis, combined files and Export, and a 3D device simulator
+- **[[Load from URL]]** plays in FunSync's own player
+- **X and Z into the next video** ([[Orgasm Switch]], [[Edge Hold]]): a new video resets them, or keep them on
+- **VR:** fisheye 180 the right way up, zoom without Ctrl, and Flat view on the phone ([[VR Support]])
+- Favourites, Disable, playlists that follow a category or folder, playlist covers ([[Library]], [[Playlists]])
+
 ## Quick Links
 
 - [[Getting Started]] — Installation (incl. portable build) and first-time setup

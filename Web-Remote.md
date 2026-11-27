@@ -30,6 +30,13 @@ You get a native-feeling launcher icon. No store install, no account.
 - **Play / pause / seek**: tap the timeline.
 - **Device sync**: every device connected to the PC drives from the phone's playback.
 
+## New in v0.11.0
+
+- **Flat view for VR videos:** watch a VR video on the phone without a headset. Drag with one finger to look around and pinch to zoom; a tap still shows the controls.
+- **Subtitles inside MKV and MP4 files** play on the phone too (the **CC** button, before Fullscreen).
+- **The Orgasm and Edge buttons** say **Starting on the Handy…** until the Handy really plays the finisher, and keep holding if your thumb slides off the button.
+- The Modern look to match the desktop, and one clear cross in the search field.
+
 ## New in v0.9.0 (Web Remote 2.0)
 
 The phone side was rebuilt:

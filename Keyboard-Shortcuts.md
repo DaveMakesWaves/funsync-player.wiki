@@ -46,6 +46,18 @@ Press **?** at any time for the in-app list. It is translated, and it names X an
 
 The player keys act on the player, not on a hidden video behind the Library: in the Library, **Home** and **End** scroll the grid (v0.10.0). A focused slider or dropdown keeps its own keys.
 
+## VR zoom (v0.11.0)
+
+While a VR video plays in the player (editor closed):
+
+| Key | Action |
+|---|---|
+| `=` (or `+`) / `-` | Zoom in / out, no Ctrl |
+| Numpad `+` / `-` | Zoom in / out |
+| `Ctrl+0` | Back to normal |
+
+Change the two keys in **Settings → Keyboard → VR zoom keys**. A key the player already uses is refused, with the reason.
+
 ## Top-level navigation (any time outside the editor / a text input)
 
 | Key | Action |
@@ -128,6 +140,16 @@ Good to know:
 | Escape | Clear selection / close editor |
 
 Custom position keys you add in **Settings → Editor → Position keys** are listed in the `?` overlay too, under **Custom position keys**.
+
+### New in the editor in v0.11.0
+
+| Key | Action |
+|---|---|
+| `Up` / `Down` | Next / previous point, as in OFS (`Ctrl`: across every axis) |
+| `PageUp` / `PageDown` | Previous / next script in the list |
+| `T` | Show or hide the stroke behind the axis you are editing |
+| `Ctrl+Shift+S` | Save as a new file / Export |
+| `Shift+Del` | Ripple delete (close the gap) |
 
 ## Mouse Controls (Editor)
 

@@ -39,9 +39,13 @@ Two optional overlays, switched on from the player's **⋮** menu: **Script time
 
 In **Settings → Playback → Playback**: **Overlay opacity** sets how solid both look (default 80%), and **Playhead on the heatmap strip** (off by default) draws a line on the strip at the current position.
 
+**Under the video (v0.11.0):** **Settings → Playback → Timeline and heatmap → Under the video** puts both below the picture instead of over it, so the whole picture stays clear (the video gets a little smaller).
+
 ## Thumbnail Preview
 
-Hover over the seek bar to see a live thumbnail preview of the video at that position. Uses a separate video decoder element with 150ms throttle to avoid playback stuttering.
+Hover over the seek bar to see a live thumbnail preview of the video at that position, with the script's strokes at that point under it (v0.11.0). Uses a separate video decoder element with 150ms throttle to avoid playback stuttering.
+
+**Frame strip (v0.11.0):** **Settings → Playback → Frame strip on the seek bar** (off by default) draws a row of frames from the video along the top of the seek bar, so you can see where to jump.
 
 ## Subtitles
 
@@ -49,7 +53,14 @@ Hover over the seek bar to see a live thumbnail preview of the video at that pos
 - Or pair one from the video's options (⋮ on its library card) → **Subtitles** → **Associate Subtitle**
 - SRT files auto-converted to WebVTT for HTML5 compatibility
 - Subtitle badge (orange captions icon) appears when subtitles are loaded
-- Subtitles embedded inside an MKV file are not supported yet; use a separate `.srt` or `.vtt` file
+- **Subtitles inside the file (v0.11.0):** a video with no subtitle file beside it uses the subtitles inside it (MKV and MP4), in the player, the pop-out and on the phone
+
+## Audio files and videos FunSync can't play
+
+*v0.11.0.*
+
+- **An audio file** (mp3, m4a and so on) shows a tile with its name instead of a black screen, and its script plays as usual.
+- **A video in a codec Chromium can't decode** (HEVC 4:4:4, MPEG-4 Part 2 and others) offers **Convert to play**. FunSync makes a playable copy and plays that; your own file stays as it is. The copies are listed under **Settings → Data & privacy → Converted copies**, where you can clear them.
 
 ## A-B Loop
 
@@ -100,6 +111,8 @@ Useful for verifying sync without a physical device connected.
 **v0.9.2:** it now shows what is actually being *played*, not what the script says. It previously drew the authored script, so during a gap it slid flatly down while your devices were stroking [[Gap Filler]] patterns, and during an [[Orgasm Switch]] finisher — which runs on its own clock — it showed nothing meaningful at all. Restyled after OpenFunscripter in FunSync's colours, with **Device simulator opacity** in **Settings → Playback → Playback** (default 80%).
 
 It still shows *raw* positions, untransformed by per-device settings: range, floor/ceiling, invert and Safety Cap all differ per device, so with several connected there is no single honest value to draw.
+
+**v0.11.0: the 3D simulator.** It is OpenFunscripter's 3D simulator shape in FunSync's colours, and it shows every axis that plays (twist, roll, pitch and so on). Drag it to move it, drag a corner to resize it, turn it with its knob, and right-click it for **Front / Side / Above** views, **Direction** and **Colour**.
 
 ## Aspect Ratio
 
@@ -154,6 +167,7 @@ Watching VR on a flat screen usually means you want a closer look. Zoom works di
 - **Ctrl+scroll**, or **pinch on a trackpad** — these are the same thing to the app, so either works with no setup
 - **Ctrl+=** and **Ctrl+-** if you would rather use the keyboard
 - **Ctrl+0** resets
+- **= and -** with no Ctrl (v0.11.0), and the numpad's **+** and **-**: one hand on the keyboard is enough. Pick other keys in **Settings → Keyboard → VR zoom keys**; a key the player already uses is refused, with the reason.
 
 These three keys zoom the video only while a VR video is open in the player. Everywhere else they change the **interface size** (Settings → Appearance → Interface size); v0.9.2 had taken them for VR zoom everywhere, and v0.10.0 gave them back.
 
@@ -180,9 +194,15 @@ When a spherical projection is active you get extra controls:
 - **Recenter view** button inside the panel — same as double-click.
 - **Rotate 180°** — for footage from a camera rig mounted upside down.
 
+**v0.11.0:** before this release every fisheye 180 video was drawn upside down and mirrored, so Rotate 180° left its text reading backwards. Fisheye is the right way up now, and the update switched off any Rotate 180° set on a fisheye video to get around it (once; a Rotate 180° you set afterwards stays).
+
 All settings (projection, eye, FOV, yaw, pitch) persist per-video. The renderer uses zero-copy texture upload on hardware-decoded sources (Windows / Linux Chromium), so playback cost is essentially unchanged from native playback. Apply-to-folder copies the entire config including FOV and pan — useful when a studio's whole rip pack uses identical encoding.
 
 **What's still "Coming soon"**: equirect-360, fisheye-190°/200°, MKX200, RF52, EAC. Listed disabled in the dropdown. Will land in Phase 2b once user demand justifies the per-projection math validation.
+
+## The queue beside the video
+
+*v0.11.0.* Open the queue panel and press its dock button (**Dock beside the video**): the queue sits beside the picture instead of over it, and the video gets a little smaller.
 
 ## Screenshot
 

@@ -92,6 +92,12 @@ It stacks on top of each device's own offset. The Devices panel's **Sync** tab s
 
 Only one phone or VR headset drives your devices at a time; connecting one takes over from the other (see [[Session Card]]). When a headset session ends, the PC's own video goes back to its own script and axes (v0.10.0).
 
+## New in v0.11.0
+
+- **Flat view on the phone:** the [[Web Remote]] can play a VR video flat, without a headset. Drag to look around, pinch to zoom.
+- **Zoom without Ctrl** on the desktop: = and - (and the numpad's + and -), or keys you pick in Settings → Keyboard → VR zoom keys. See [[Player]].
+- **Fisheye 180 fixed:** fisheye videos were drawn upside down and mirrored. They are the right way up now, and the update switched off a Rotate 180° set on a fisheye video to get around it.
+
 ## Troubleshooting
 
 The VR window's **Setup guide** has these too.

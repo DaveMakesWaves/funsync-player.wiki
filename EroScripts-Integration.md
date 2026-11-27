@@ -2,6 +2,8 @@
 
 Search and download funscripts from the EroScripts community directly within FunSync.
 
+> **New in v0.11.0:** the [[EroScripts Tab]] browses the site with feeds, tags and Hide, and downloads a post's video as well as its script. This page covers logging in, searching from a video, and Get Script.
+
 ## Accessing
 
 Click the **EroScripts** button in the nav bar (between Library/Playlists/Categories and Devices).

@@ -79,6 +79,22 @@ While it is unavailable:
 
 Before v0.9.0 these entries were deleted permanently the moment you opened a playlist with the drive unplugged. That is fixed. Absence of a drive is never treated as deletion of a file.
 
+## Following a category or folder
+
+*v0.11.0.* A playlist can fill itself. Press **Follow…** on it and choose **A category**, **A library folder** or **Another folder**: every video that matches is added, now and whenever new ones appear. Nothing you removed by hand comes back, and nothing is taken out because a drive is offline. You can still add, remove and reorder videos yourself.
+
+## Covers, search and Favourites
+
+*v0.11.0.*
+
+- **Set a cover image** gives a playlist your own picture; **Remove the cover image** goes back to the automatic one.
+- **Search playlists** at the top finds one by name.
+- **Favourites** is a built-in playlist that the heart on a video fills.
+
+## Scripts in a playlist
+
+*v0.11.0.* A script with no video can go in a playlist like a video. It plays in its turn in the [[Script Player]], and the playlist carries on when it ends.
+
 ## Stash Groups
 
 With [[Stash]] linked, your Stash Groups show in the Playlists view under **From Stash**, as read-only "Stash: *group name*" playlists that follow Stash. **Add to queue** queues a group's videos, and **Copy to my playlists** makes an ordinary playlist from it that you can edit.

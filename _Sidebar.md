@@ -6,10 +6,12 @@
 **Using FunSync**
 - [[Player]]
 - [[Pop-out and Mini Player]]
+- [[Load from URL]]
 - [[Library]]
 - [[Video Options]]
 - [[Tags]]
 - [[Playlists]]
+- [[Script Player]]
 - [[Find Duplicates]]
 - [[Script Association]]
 - [[Script Variations]]
@@ -31,6 +33,7 @@
 - [[Session Card]]
 
 **Integration**
+- [[EroScripts Tab]]
 - [[EroScripts Integration]]
 - [[Stash]]
 

@@ -162,6 +162,26 @@ Since v0.10.0 the **⋮** on a card (or **Alt+Enter**, **Shift+F10** or the **Me
 
 **Right-click** a card for a quick menu: **Add to queue (next)**, **Add to queue** and **All options…**.
 
+## Favourites
+
+*v0.11.0.* Click the heart on a video, on its library card or while it plays. Your favourites are a playlist of their own, **Favourites**, at the top of [[Playlists]].
+
+## Disable a video
+
+*v0.11.0.* **Disabled** (in the video's options ⋮, or the player's menu while it plays) means FunSync never plays it by itself: not in Play all, Shuffle, Up Next or Next / Previous. You can still play it by hand. **Library ▾ → Disabled videos** lists them, with **Enable** and **Enable all**.
+
+## Scripts without a video
+
+*v0.11.0.* **Filters → Scripts** shows the scripts that have no video, as cards you can play, pair, delete or add to a playlist (**All** shows every script). They play in the [[Script Player]].
+
+## Deleting a video and its files
+
+*v0.11.0.* The video's options (⋮) → **File** → **Delete…** removes the video with its scripts and subtitles. They go to the Recycle Bin by default; **Delete permanently** is there too, behind a warning. A video you downloaded from the [[EroScripts Tab]] can forget its download as well, so the post shows as not downloaded again.
+
+## Load from URL
+
+**Library ▾ → Load from URL** plays a video page's link in FunSync. See [[Load from URL]].
+
 ## Custom Thumbnails
 
 Two ways to replace a video's auto-generated tile (the default is a frame from the 10% mark), both in the video's options → **Thumbnail**:

@@ -155,6 +155,24 @@ Axes embedded inside the main script are listed too (v0.10.0), as "*axis* (embed
 - Undo history is cached per script (switch away and back — history preserved)
 - Save writes to the correct file for whichever script is selected
 
+## Every axis at once (v0.11.0)
+
+- **Stacked View** (toolbar) shows every axis of the video as its own lane under the main graph. Click a lane to edit that axis; **PageUp / PageDown** go to the previous / next script in the list.
+- Each axis keeps its own points, undo history and unsaved edits while you work on another. **One Save** (Ctrl+S, or autosave) writes every axis that changed, and closing asks about all of them.
+- **New axis** (the **+** beside the script list): pick surge, sway, twist, roll, pitch, vibe, pump, valve, suck or lube. It starts empty and is saved as `<script>.<axis>.funscript` beside the main script, or inside it when the video's script is a combined file.
+- **Combined files** (several axes in one .funscript) are edited in place and saved in the newer combined format.
+- **Save as / Export** (Ctrl+Shift+S): this script under a new name, or every axis as one combined file or as separate files.
+- **T** shows the stroke behind the axis you are editing; **Make from the stroke…** starts an axis from it. A lane can be hidden.
+
+## More in v0.11.0
+
+- **The video's own frames:** frame steps, snapping and points placed at the playhead follow the video's real frame times (it used 30 fps for every video).
+- **OFS's colours and speed marks:** lines go white, green, yellow, red, lilac above your max speed and dashed below the min (**Settings → Keyboard → Editor speed limits**). They are marks only: the editor never caps what you write.
+- **Up / Down** go to the next / previous point, as in OFS (Ctrl: across every axis).
+- Selection statistics, **ripple delete** (Shift+Del), fade in / out, **Vibrate between points**, **Check script**, an undo history list, and earlier versions kept with **Restore**.
+- A recording-mode button, two-axis recording from a gamepad's stick, and **Fill tempo** (from a BPM or the beats).
+- The [[3D device simulator|Player#device-simulator]].
+
 ## Snap-to-Frame
 
 When the "Snap" checkbox is enabled (default), inserted actions snap to the nearest 30fps frame boundary. This prevents sub-frame timing jitter.

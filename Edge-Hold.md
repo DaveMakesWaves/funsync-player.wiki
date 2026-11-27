@@ -32,6 +32,12 @@ With **Play a pattern**, Z plays a pattern from the [[Pattern Library]] while yo
 
 Either way, when the hold ends the script picks back up in sync. On a paused video it waits until you press play.
 
+## Into the next video (v0.11.0)
+
+By default a new video turns Z off and its script plays. **Settings → Device motion → Edge Hold → Keep Z on into the next video** keeps Z on instead: the devices stay still, and a faint note on the video says **Release Z to start the script** (held) or **Press Z to resume the script** (toggled).
+
+Pressing **V** during a Z pattern keeps the pattern playing; turning Z off puts the new variation on.
+
 ## Other ways to trigger it
 
 - **Global hotkey**: Settings → Playback → **Global hotkeys** → **Edge Hold** works while another app has focus or FunSync is minimised. From a global hotkey, Edge Hold always toggles: press to start, press again to stop. See [[Keyboard Shortcuts#global-hotkeys]].
